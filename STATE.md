@@ -27,3 +27,8 @@ Goal: 1,000+ of the best software-development agent skills. Vendor those in publ
 - The GitHub REST trees API hit secondary rate limits. Use `scan_git.py`, which works through git clones.
 - The `pkill -f` pattern matched its own shell. Kill by PID.
 - Disk filled at 27 GB of clones, so keep clones sparse and delete them after vendoring.
+
+## Completed 2026-12-13 (resumed run)
+- Select → 3,600-candidate pool → model review by 6 sonnet reviewers → final build: 1,879 vendored skills from 239 repos, plus 2,361 link-only entries, in 20 categories.
+- Refuter audit, random 100 vendored entries: 3 clear failures (95% CI 1–8.5%). The fixes it led to: test-fixture copies, per-harness duplicates, SOC/forensics content, and non-`SKILL.md` folders are now dropped; melonjs-testing moved to testing-qa; README license note corrected.
+- Known residue: 857 link-only URLs point at awesome-list pages rather than skill pages. 63 entries have no extracted description.

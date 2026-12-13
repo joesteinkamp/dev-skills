@@ -4,7 +4,7 @@ import json, os, sys, html
 sys.path.insert(0, os.path.dirname(__file__)); from classify import NAMES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cat = json.load(open(os.path.join(ROOT, "catalog.json"))); ext = json.load(open(os.path.join(ROOT, "external.json")))
-rows = [{"n": c["name"], "d": c["description"][:300], "c": c["category"], "k": "v", "u": c["vendored_path"] + "/SKILL.md",
+rows = [{"n": c["name"], "d": c["description"][:300], "c": c["category"], "k": "v", "u": c["vendored_path"] + "/" + c["path"].split("/")[-1],
          "s": c["source_url"], "r": c["repo"], "st": c["stars"], "l": c["license"] or "", "q": c.get("quality")} for c in cat]
 rows += [{"n": e["name"], "d": (e.get("description") or "")[:300], "c": e["category"], "k": "x", "u": e["url"],
           "s": e.get("github_url") or "", "r": e.get("source") or "", "st": e.get("stars"), "l": "", "q": None} for e in ext]

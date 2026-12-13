@@ -181,34 +181,6 @@
   }
  },
  {
-  "name": "eval-harness",
-  "description": "Eval-driven development (EDD) framework for AI coding sessions — define capability and regression evals before coding, grade with code-based, model-based, rule, or human graders, and track pass@k and pass^k reliability. Use when defining pass/fail criteria for agent tasks, measuring agent reliability, building regression suites for prompt or agent changes, or benchmarking across model versions.",
-  "category": "agent-tooling",
-  "tags": [
-   "coding-implementation",
-   "performance",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "skills/eval-harness/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/skills/eval-harness",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/eval-harness",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 7,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "documentation-lookup",
   "description": "Use up-to-date library and framework docs via Context7 MCP instead of training data. Activates for setup questions, API references, code examples, or when the user names a framework (e.g. React, Next.js, Prisma).",
   "category": "agent-tooling",
@@ -224,32 +196,6 @@
   "vendored_path": "vendor/affaan-m/ECC/.agents/skills/documentation-lookup",
   "files": 2,
   "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/documentation-lookup",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 5,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "continuous-learning",
-  "description": "Automatically extract reusable patterns from Claude Code sessions and save them as learned skills for future use.",
-  "category": "agent-tooling",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "docs/zh-TW/skills/continuous-learning/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/docs/zh-TW/skills/continuous-learning",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/docs/zh-TW/skills/continuous-learning",
   "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
   "license": "MIT",
   "stars": 321910,
@@ -2053,30 +1999,6 @@
    "skill_mentions": 0,
    "repo_mentions": 5,
    "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "claude-md",
-  "description": "Create or update CLAUDE.md files following best practices for optimal AI agent onboarding",
-  "category": "agent-tooling",
-  "tags": [],
-  "quality": 4,
-  "score": 5.98,
-  "repo": "luongnv89/claude-howto",
-  "path": "03-skills/claude-md/SKILL.md",
-  "vendored_path": "vendor/luongnv89/claude-howto/03-skills/claude-md",
-  "files": 1,
-  "source_url": "https://github.com/luongnv89/claude-howto/tree/c537d312bff407d0cc914e5f91bbf11806c4e93e/03-skills/claude-md",
-  "commit": "c537d312bff407d0cc914e5f91bbf11806c4e93e",
-  "license": "MIT",
-  "stars": 48001,
-  "pushed_at": "2026-12-12T14:32:53Z",
-  "signals": {
-   "stars": 48001,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
    "official": false
   }
  },
@@ -4586,34 +4508,6 @@
   }
  },
  {
-  "name": "unbrowse",
-  "description": "Search and call websites through Unbrowse's hosted API or remote MCP, reuse indexed site tools, read pages, and learn missing routes in its cloud browser. Use for structured website tasks, and authenticated site access with Unbrowse.",
-  "category": "agent-tooling",
-  "tags": [
-   "languages-frameworks",
-   "cloud-infra",
-   "api-backend"
-  ],
-  "quality": 3,
-  "score": 4.49,
-  "repo": "unbrowse-ai/unbrowse",
-  "path": "unbrowse-sdk/typescript/test/fixtures/skill-12.5.0/SKILL.md",
-  "vendored_path": "vendor/unbrowse-ai/unbrowse/unbrowse-sdk/typescript/test/fixtures/skill-12.5.0",
-  "files": 2,
-  "source_url": "https://github.com/unbrowse-ai/unbrowse/tree/9a91e1d959edd65c8fdd23dffb526fa335430fa5/unbrowse-sdk/typescript/test/fixtures/skill-12.5.0",
-  "commit": "9a91e1d959edd65c8fdd23dffb526fa335430fa5",
-  "license": "Apache-2.0",
-  "stars": 976,
-  "pushed_at": "2026-12-12T09:40:00Z",
-  "signals": {
-   "stars": 976,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 3,
-   "official": false
-  }
- },
- {
   "name": "coding-agent",
   "description": "Delegate coding tasks to external coding agents (Claude Code, Codex, Pi, OpenCode) via shell. Use when: (1) building new features or apps in a separate project, (2) reviewing PRs, (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit directly), reading code (use read/file tools), or work inside the SwarmClaw workspace itself.",
   "category": "agent-tooling",
@@ -5106,30 +5000,6 @@
   }
  },
  {
-  "name": "hivemind-graph",
-  "description": "Query the local AST-derived code graph (functions, classes, calls, imports) for structural codebase questions — what calls X, what does Y import, where is Z defined, blast radius of a change. The graph rebuilds automatically after each agent turn; use hivemind_graph_search and hivemind_graph_neighborhood tools (no manual build step).",
-  "category": "agent-tooling",
-  "tags": [],
-  "quality": 3,
-  "score": 4.02,
-  "repo": "activeloopai/hivemind",
-  "path": "harnesses/openclaw/skills/hivemind-graph/SKILL.md",
-  "vendored_path": "vendor/activeloopai/hivemind/harnesses/openclaw/skills/hivemind-graph",
-  "files": 1,
-  "source_url": "https://github.com/activeloopai/hivemind/tree/438796a1f243f075a45cf5ca5f0c19d8cb72432f/harnesses/openclaw/skills/hivemind-graph",
-  "commit": "438796a1f243f075a45cf5ca5f0c19d8cb72432f",
-  "license": "Apache-2.0",
-  "stars": 1673,
-  "pushed_at": "2026-11-11T13:39:16Z",
-  "signals": {
-   "stars": 1673,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "lean-ctx",
   "description": "Use LeanCTX Context Gateway tools to select task-relevant code context, apply supported controls, reuse local knowledge and inspect recorded evidence. Use when lean-ctx MCP tools (ctx_*) are available or file, search or command output needs a focused view.",
   "category": "agent-tooling",
@@ -5319,60 +5189,6 @@
   "vendored_path": "vendor/ai-driven-dev/framework/plugins/aidd-context/skills/07-command-generate",
   "files": 14,
   "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/plugins/aidd-context/skills/07-command-generate",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-context:02:project-init",
-  "description": "Initialize or refresh the project memory bank, scaffold the rules directory, and ensure AI context files contain the project memory block. Use when running `aidd init` for the first time, bootstrapping a new project, or re-running the init flow on an existing project. Do NOT use for updating individual memory files after they exist - use `aidd-context:05:learn` instead; do NOT use for editing a single rule - edit the file directly.",
-  "category": "agent-tooling",
-  "tags": [
-   "coding-implementation",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-context/skills/02-project-init/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-context/skills/02-project-init",
-  "files": 28,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-context/skills/02-project-init",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-context:03:context-generate",
-  "description": "Generate Claude Code context artifacts - skills (router-based: SKILL.md + atomic testable actions + minimal evals), agents, and rules. Use when the user wants to create, refactor, add or remove actions in a skill, migrate a slash command into a skill, or generate a new agent or rule. Do NOT use for editing a single action inside an existing skill (edit directly), creating slash commands (no router needed), writing MCP servers, or modifying project-level CLAUDE.md files.",
-  "category": "agent-tooling",
-  "tags": [
-   "coding-implementation",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-context/skills/03-context-generate/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-context/skills/03-context-generate",
-  "files": 21,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-context/skills/03-context-generate",
   "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
   "license": "MIT",
   "stars": 607,
@@ -6827,34 +6643,6 @@
   }
  },
  {
-  "name": "lintlang-audit",
-  "description": "Audit a named AI agent config, system prompt, tool definition, or instruction file (YAML, JSON, Markdown, text, or Python) with the released LintLang CLI in GitHub Copilot CLI. Use when the user asks to audit, lint, scan, or review such a file for ambiguous tool descriptions, missing stop conditions, schema mismatches, or embedded prompts. Deterministic static analysis with no model or network call during a scan.",
-  "category": "agent-tooling",
-  "tags": [
-   "security",
-   "coding-implementation",
-   "git-version-control"
-  ],
-  "quality": 3,
-  "score": 3.29,
-  "repo": "hermes-labs-ai/lintlang",
-  "path": "integrations/copilot-cli/skills/lintlang-audit/SKILL.md",
-  "vendored_path": "vendor/hermes-labs-ai/lintlang/integrations/copilot-cli/skills/lintlang-audit",
-  "files": 1,
-  "source_url": "https://github.com/hermes-labs-ai/lintlang/tree/ee9be588399bc7413f42a22f26147aa5e2fd88e4/integrations/copilot-cli/skills/lintlang-audit",
-  "commit": "ee9be588399bc7413f42a22f26147aa5e2fd88e4",
-  "license": "Apache-2.0",
-  "stars": 155,
-  "pushed_at": "2026-12-13T03:01:07Z",
-  "signals": {
-   "stars": 155,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "claude-api",
   "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration.\nTRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens).\nSKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file).",
   "category": "ai-ml-llm",
@@ -8253,33 +8041,6 @@
    "skill_mentions": 0,
    "repo_mentions": 4,
    "awesome_lists": 6,
-   "official": false
-  }
- },
- {
-  "name": "cognee",
-  "description": "Use this skill whenever the user asks about Cognee, AI memory, persistent agent memory, self-improving agents, agents learning from feedback, knowledge graphs, graph-based RAG, long-term memory for agents, short-term memory for agents, personalization, personas, temporal search, temporal knowledge graphs, ontology-based extraction, ontology grounding, feedback, Cypher search, natural-language graph search, chunk search, RAG search, cross-session memory, session feedback, feedback loops, session based memory, redis based memory, knowledge promotion. Also use when the user describes the workflow such as: \"turn documents into a knowledge graph\", \"build memory from files\", \"search my graph\", \"extract entities and relations\", \"sync data into a graph\", \"update graph memory\", \"store memories for an agent\", \"help my agent learn over time\", \"visualize a knowledge graph built from documents\", \"let the agent learn\", \"adaptive agents\", \"personalized agents\", \"session based personalization\", \"find important ontologies\", \"find custom pydantic models\", \"isolate agentic behaviour\", \"add permission control to retrieval\", \"reduce context bloating\".",
-  "category": "ai-ml-llm",
-  "tags": [
-   "data-databases",
-   "agent-tooling"
-  ],
-  "quality": 4,
-  "score": 5.65,
-  "repo": "topoteretes/cognee",
-  "path": "cognee/skill.md",
-  "vendored_path": "vendor/topoteretes/cognee/cognee",
-  "files": 483,
-  "source_url": "https://github.com/topoteretes/cognee/tree/21d8e0fc61713c499afe37b37310a8527a9de000/cognee",
-  "commit": "21d8e0fc61713c499afe37b37310a8527a9de000",
-  "license": "Apache-2.0",
-  "stars": 33976,
-  "pushed_at": "2026-12-12T20:04:21Z",
-  "signals": {
-   "stars": 33976,
-   "skill_mentions": 0,
-   "repo_mentions": 3,
-   "awesome_lists": 0,
    "official": false
   }
  },
@@ -11649,33 +11410,6 @@
   }
  },
  {
-  "name": "oma-backend",
-  "description": "Implement server APIs, authentication, and application data access.",
-  "category": "api-backend",
-  "tags": [
-   "security",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-backend/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-backend",
-  "files": 19,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-backend",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "email-best-practices",
   "description": "Use when building email features, emails going to spam, high bounce rates, setting up SPF/DKIM/DMARC authentication, implementing email capture, ensuring compliance (CAN-SPAM, GDPR, CASL), handling webhooks, retry logic, making emails accessible (alt text, headings, contrast, screen readers), or deciding transactional vs marketing.",
   "category": "api-backend",
@@ -12872,57 +12606,6 @@
    "skill_mentions": 0,
    "repo_mentions": 1,
    "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-context:01:bootstrap",
-  "description": "Imagine and validate the technical architecture of a new SaaS through interactive Q&A, candidate-stack comparison, multi-agent audit, and an INSTALL.md output. Use when starting a new SaaS project, choosing a stack, designing the architecture pattern (monolith vs microservices vs serverless), or producing a project's INSTALL.md. Do NOT use for editing an existing project's stack (use direct edits or `aidd-dev:01:plan`), database schema design, or scaffolding actual files (this skill produces docs only, no code).",
-  "category": "architecture-design",
-  "tags": [
-   "data-databases",
-   "api-backend"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-context/skills/01-bootstrap/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-context/skills/01-bootstrap",
-  "files": 10,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-context/skills/01-bootstrap",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "oma-architecture",
-  "description": "Evaluate system boundaries and architectural tradeoffs. Use for",
-  "category": "architecture-design",
-  "tags": [],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-architecture/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-architecture",
-  "files": 8,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-architecture",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
    "official": false
   }
  },
@@ -14830,32 +14513,6 @@
    "stars": 3243,
    "skill_mentions": 0,
    "repo_mentions": 0,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "oma-dev-workflow",
-  "description": "Configure development tasks, git hooks, CI/CD, or release",
-  "category": "ci-cd-devops",
-  "tags": [
-   "git-version-control"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-dev-workflow/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-dev-workflow",
-  "files": 8,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-dev-workflow",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
    "awesome_lists": 1,
    "official": false
   }
@@ -18111,61 +17768,6 @@
   }
  },
  {
-  "name": "panel-review",
-  "description": "Reviews a code target by launching a panel of specialist auditor agents and merging their reports. Use when asked to run a panel review.",
-  "category": "code-review-prs",
-  "tags": [
-   "coding-implementation",
-   "security"
-  ],
-  "quality": 4,
-  "score": 8.59,
-  "repo": "trailofbits/skills",
-  "path": "plugins/code-improver/tests/fixtures/review-panel/skills/panel-review/SKILL.md",
-  "vendored_path": "vendor/trailofbits/skills/plugins/code-improver/tests/fixtures/review-panel/skills/panel-review",
-  "files": 1,
-  "source_url": "https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/code-improver/tests/fixtures/review-panel/skills/panel-review",
-  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
-  "license": "CC-BY-SA-4.0",
-  "stars": 8791,
-  "pushed_at": "2026-12-10T13:01:06Z",
-  "signals": {
-   "stars": 8791,
-   "skill_mentions": 0,
-   "repo_mentions": 11,
-   "awesome_lists": 4,
-   "official": true
-  }
- },
- {
-  "name": "review-pr",
-  "description": "Reviews the current branch's changes against its base branch as a pull request: correctness of new and modified code, test coverage for it, and documentation accuracy. Use when asked to review a branch, a diff, or a pull request.",
-  "category": "code-review-prs",
-  "tags": [
-   "testing-qa",
-   "git-version-control",
-   "coding-implementation"
-  ],
-  "quality": 4,
-  "score": 8.59,
-  "repo": "trailofbits/skills",
-  "path": "plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr/SKILL.md",
-  "vendored_path": "vendor/trailofbits/skills/plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr",
-  "files": 1,
-  "source_url": "https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr",
-  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
-  "license": "CC-BY-SA-4.0",
-  "stars": 8791,
-  "pushed_at": "2026-12-10T13:01:06Z",
-  "signals": {
-   "stars": 8791,
-   "skill_mentions": 0,
-   "repo_mentions": 11,
-   "awesome_lists": 4,
-   "official": true
-  }
- },
- {
   "name": "pr-writer",
   "description": "Create or refresh reviewer-facing PR titles and descriptions. Use when opening a PR, updating its title or body, or preparing branch changes for review.",
   "category": "code-review-prs",
@@ -18273,33 +17875,6 @@
   }
  },
  {
-  "name": "ponytail-review",
-  "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.",
-  "category": "code-review-prs",
-  "tags": [
-   "coding-implementation",
-   "git-version-control"
-  ],
-  "quality": 3,
-  "score": 8.07,
-  "repo": "DietrichGebert/ponytail",
-  "path": "skills/ponytail-review/SKILL.md",
-  "vendored_path": "vendor/DietrichGebert/ponytail/skills/ponytail-review",
-  "files": 1,
-  "source_url": "https://github.com/DietrichGebert/ponytail/tree/5cc61361772831d090f2f4c37129580d3be692ff/skills/ponytail-review",
-  "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
-  "license": "MIT",
-  "stars": 210730,
-  "pushed_at": "2026-12-13T03:19:30Z",
-  "signals": {
-   "stars": 210730,
-   "skill_mentions": 1,
-   "repo_mentions": 8,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "ponytail-audit",
   "description": "Quality audit of the whole repo: bugs, security, real load, missing tests, speed, and what to delete. Most important first.",
   "category": "code-review-prs",
@@ -18314,34 +17889,6 @@
   "vendored_path": "vendor/DietrichGebert/ponytail/.openclaw/skills/ponytail-audit",
   "files": 1,
   "source_url": "https://github.com/DietrichGebert/ponytail/tree/5cc61361772831d090f2f4c37129580d3be692ff/.openclaw/skills/ponytail-audit",
-  "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
-  "license": "MIT",
-  "stars": 210730,
-  "pushed_at": "2026-12-13T03:19:30Z",
-  "signals": {
-   "stars": 210730,
-   "skill_mentions": 1,
-   "repo_mentions": 8,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "ponytail-audit",
-  "description": "Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report, changes nothing. Use for \"audit this codebase\", \"review the whole repo\", \"find bloat\", \"what can I delete\", /ponytail-audit.",
-  "category": "code-review-prs",
-  "tags": [
-   "testing-qa",
-   "debugging",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 8.07,
-  "repo": "DietrichGebert/ponytail",
-  "path": "skills/ponytail-audit/SKILL.md",
-  "vendored_path": "vendor/DietrichGebert/ponytail/skills/ponytail-audit",
-  "files": 1,
-  "source_url": "https://github.com/DietrichGebert/ponytail/tree/5cc61361772831d090f2f4c37129580d3be692ff/skills/ponytail-audit",
   "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
   "license": "MIT",
   "stars": 210730,
@@ -19215,32 +18762,6 @@
   }
  },
  {
-  "name": "code-review-specialist",
-  "description": "Review code toàn diện với phân tích bảo mật, hiệu suất, và chất lượng. Sử dụng khi người dùng yêu cầu review code, phân tích chất lượng code, đánh giá pull requests, hoặc đề cập đến review code, phân tích bảo mật, hoặc tối ưu hóa hiệu suất.",
-  "category": "code-review-prs",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 5.38,
-  "repo": "luongnv89/claude-howto",
-  "path": "vi/03-skills/code-review-specialist/SKILL.md",
-  "vendored_path": "vendor/luongnv89/claude-howto/vi/03-skills/code-review-specialist",
-  "files": 1,
-  "source_url": "https://github.com/luongnv89/claude-howto/tree/c537d312bff407d0cc914e5f91bbf11806c4e93e/vi/03-skills/code-review-specialist",
-  "commit": "c537d312bff407d0cc914e5f91bbf11806c4e93e",
-  "license": "MIT",
-  "stars": 48001,
-  "pushed_at": "2026-12-12T14:32:53Z",
-  "signals": {
-   "stars": 48001,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "attach-review-to-pr",
   "description": "Add line-specific review comments to pull requests using GitHub CLI API",
   "category": "code-review-prs",
@@ -19447,32 +18968,6 @@
   "vendored_path": "vendor/backnotprop/plannotator/.agents/skills/review-renovate",
   "files": 1,
   "source_url": "https://github.com/backnotprop/plannotator/tree/4ef763980964bdbd29932c5e0d12bedb65e715e9/.agents/skills/review-renovate",
-  "commit": "4ef763980964bdbd29932c5e0d12bedb65e715e9",
-  "license": "Apache-2.0",
-  "stars": 17279,
-  "pushed_at": "2026-12-13T01:03:16Z",
-  "signals": {
-   "stars": 17279,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "plannotator-review",
-  "description": "Open Plannotator's browser-based code review UI and address the returned feedback.",
-  "category": "code-review-prs",
-  "tags": [
-   "frontend-ui"
-  ],
-  "quality": 3,
-  "score": 5.34,
-  "repo": "backnotprop/plannotator",
-  "path": "apps/kiro-cli/skills/plannotator-review/SKILL.md",
-  "vendored_path": "vendor/backnotprop/plannotator/apps/kiro-cli/skills/plannotator-review",
-  "files": 1,
-  "source_url": "https://github.com/backnotprop/plannotator/tree/4ef763980964bdbd29932c5e0d12bedb65e715e9/apps/kiro-cli/skills/plannotator-review",
   "commit": "4ef763980964bdbd29932c5e0d12bedb65e715e9",
   "license": "Apache-2.0",
   "stars": 17279,
@@ -19835,34 +19330,6 @@
    "skill_mentions": 0,
    "repo_mentions": 0,
    "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "aidd-vcs:02:pull-request",
-  "description": "Create a draft request from the current branch by detecting the base branch, filling the team template, and asking the user to validate before opening. The configured VCS tool is invoked transparently. Use when the user says \"open a pr\", \"open a pull request\", \"create a pr\", \"create a merge request\", \"open mr\", \"draft a pr for this branch\", or invokes `/pull-request`. Do NOT use for committing changes, pushing a branch directly, tagging releases, merging an existing request, or amending commits.",
-  "category": "code-review-prs",
-  "tags": [
-   "git-version-control",
-   "testing-qa",
-   "languages-frameworks"
-  ],
-  "quality": 4,
-  "score": 4.48,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/02-pull-request/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/02-pull-request",
-  "files": 7,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/02-pull-request",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
    "official": false
   }
  },
@@ -20513,34 +19980,6 @@
   }
  },
  {
-  "name": "aidd-refine:02:challenge",
-  "description": "Rethink prior work to verify correctness against an agreed plan, classifying findings as deal-breakers, suggestions, or correct, with a confidence score. Use when the user says \"challenge this\", \"rethink your plan\", \"is this correct\", \"review my last decision\", \"challenge my decision\", \"challenge what you did\", \"is my decision right\", \"criticize this\", \"find flaws\", or asks for a critical review of just-completed work. Do NOT use for line-by-line code review against a style guide, implementing features, writing tests, or generating new code.",
-  "category": "code-review-prs",
-  "tags": [
-   "coding-implementation",
-   "planning-specs",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-refine/skills/02-challenge/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-refine/skills/02-challenge",
-  "files": 4,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-refine/skills/02-challenge",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "oma-explanation",
   "description": "Create an offline HTML explanation of a code change (diff, PR, branch) or topic, or route codebase knowledge-graph, interactive dashboard, onboarding, domain-flow, and wiki-graph requests to Understand-Anything.",
   "category": "code-review-prs",
@@ -20556,33 +19995,6 @@
   "vendored_path": "vendor/first-fluke/oh-my-agent/.agents/skills/oma-explanation",
   "files": 5,
   "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.agents/skills/oma-explanation",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "oma-explanation",
-  "description": "Create an offline HTML explanation of a code change (diff, PR,",
-  "category": "code-review-prs",
-  "tags": [
-   "frontend-ui",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-explanation/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-explanation",
-  "files": 5,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-explanation",
   "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
   "license": "MIT",
   "stars": 1507,
@@ -21031,33 +20443,6 @@
    "skill_mentions": 0,
    "repo_mentions": 7,
    "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "ponytail-task-to-pr",
-  "description": "Turns a task into a GitHub PR, then reviews and fixes it until nothing is left: worktree, branch, code, tests, PR, and up to 10 review rounds, each with a fresh ponytail-review agent that posts inline comments, which get fixed, answered and resolved. Pushes and posts on GitHub, so run it only when the user calls /ponytail-task-to-pr by name, never on your own. Accepts a ticket URL or ID, plain text, or the task discussed in the chat, or a PR link to continue an open PR.",
-  "category": "coding-implementation",
-  "tags": [
-   "git-version-control",
-   "testing-qa"
-  ],
-  "quality": 3,
-  "score": 6.57,
-  "repo": "DietrichGebert/ponytail",
-  "path": "skills/ponytail-task-to-pr/SKILL.md",
-  "vendored_path": "vendor/DietrichGebert/ponytail/skills/ponytail-task-to-pr",
-  "files": 1,
-  "source_url": "https://github.com/DietrichGebert/ponytail/tree/5cc61361772831d090f2f4c37129580d3be692ff/skills/ponytail-task-to-pr",
-  "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
-  "license": "MIT",
-  "stars": 210730,
-  "pushed_at": "2026-12-13T03:19:30Z",
-  "signals": {
-   "stars": 210730,
-   "skill_mentions": 0,
-   "repo_mentions": 8,
-   "awesome_lists": 1,
    "official": false
   }
  },
@@ -21905,90 +21290,6 @@
   "vendored_path": "vendor/affaan-m/ECC/.kiro/skills/postgres-patterns",
   "files": 1,
   "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.kiro/skills/postgres-patterns",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 8,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "postgres-patterns",
-  "description": "PostgreSQL database patterns for query optimization, schema design, indexing, and security. Based on Supabase best practices.",
-  "category": "data-databases",
-  "tags": [
-   "documentation",
-   "refactoring-quality",
-   "security"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "docs/ja-JP/skills/postgres-patterns/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/docs/ja-JP/skills/postgres-patterns",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/docs/ja-JP/skills/postgres-patterns",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 8,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "database-migrations",
-  "description": "Safe, reversible database migration patterns: forward-only production changes, expand-contract zero-downtime renames, concurrent indexes, batched backfills, and per-tool workflows for PostgreSQL, Prisma, Drizzle, Kysely, Django, and golang-migrate. Use when writing a schema or data migration, adding a column or index to a large table, planning a rollback, or preparing a zero-downtime deploy.",
-  "category": "data-databases",
-  "tags": [
-   "api-backend",
-   "planning-specs",
-   "ci-cd-devops"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "pi/core/skills/database-migrations/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/pi/core/skills/database-migrations",
-  "files": 3,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/database-migrations",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 6,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "postgres-patterns",
-  "description": "PostgreSQL database patterns for query optimization, schema design, indexing, and security. Based on Supabase best practices. Use when designing PostgreSQL schemas, indexes, or RLS policies, or when a query is too slow.",
-  "category": "data-databases",
-  "tags": [
-   "refactoring-quality",
-   "security",
-   "performance"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "pi/core/skills/postgres-patterns/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/pi/core/skills/postgres-patterns",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/postgres-patterns",
   "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
   "license": "MIT",
   "stars": 321910,
@@ -25154,32 +24455,6 @@
   }
  },
  {
-  "name": "oma-db",
-  "description": "Design schemas and migrations, tune queries, or plan vector",
-  "category": "data-databases",
-  "tags": [
-   "planning-specs"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-db/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-db",
-  "files": 11,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-db",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "database-design",
   "description": "Database schema design, optimization, and migration patterns for PostgreSQL, MySQL, and NoSQL databases. Use for designing schemas, writing migrations, or optimizing queries.",
   "category": "data-databases",
@@ -26410,34 +25685,6 @@
   }
  },
  {
-  "name": "aidd-dev:07:debug",
-  "description": "Reproduce and fix bugs systematically using test-driven workflow, root cause analysis, and hypothesis validation.",
-  "category": "debugging",
-  "tags": [
-   "testing-qa",
-   "languages-frameworks",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/07-debug/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/07-debug",
-  "files": 6,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/07-debug",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "08-debug",
   "description": "Reproduce and fix a known bug, or find an unknown root cause by hypothesis validation. Use when the user wants to fix a bug, find why something breaks, or reopen a stuck investigation. Not for building a feature or reviewing a diff.",
   "category": "debugging",
@@ -26458,30 +25705,6 @@
    "skill_mentions": 0,
    "repo_mentions": 1,
    "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "oma-debug",
-  "description": "Diagnose a reproducible failure, fix its cause, and verify the",
-  "category": "debugging",
-  "tags": [],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-debug/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-debug",
-  "files": 6,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-debug",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
    "official": false
   }
  },
@@ -27318,34 +26541,6 @@
   }
  },
  {
-  "name": "release-notes",
-  "description": "Draft release notes from merged pull requests since the last tag. Use when preparing a release.",
-  "category": "documentation",
-  "tags": [
-   "testing-qa",
-   "ai-ml-llm",
-   "agent-tooling"
-  ],
-  "quality": 4,
-  "score": 5.72,
-  "repo": "EveryInc/compound-engineering-plugin",
-  "path": "tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes/SKILL.md",
-  "vendored_path": "vendor/EveryInc/compound-engineering-plugin/tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes",
-  "files": 1,
-  "source_url": "https://github.com/EveryInc/compound-engineering-plugin/tree/b1c12a3758e9b5c183b6b2f51ce3cdbef73dcbe0/tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes",
-  "commit": "b1c12a3758e9b5c183b6b2f51ce3cdbef73dcbe0",
-  "license": "MIT",
-  "stars": 26439,
-  "pushed_at": "2026-12-12T01:46:47Z",
-  "signals": {
-   "stars": 26439,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "docs-page-rewrite",
   "description": "Restructure a docs page around the reader's primary purpose, preserving technical meaning. Use for page rewrites, section pacing, diagram placement, and progressive disclosure. For prose-only edits use good-docs-writing. For writing reviews use good-docs-audit.",
   "category": "documentation",
@@ -27743,32 +26938,6 @@
    "repo_mentions": 0,
    "awesome_lists": 1,
    "official": false
-  }
- },
- {
-  "name": "code-explainer",
-  "description": "Explains code snippets in plain English, breaking down what the code does step by step. Perfect for learning, code reviews, or documentation.",
-  "category": "documentation",
-  "tags": [
-   "code-review-prs"
-  ],
-  "quality": 3,
-  "score": 5.09,
-  "repo": "microsoft/waza",
-  "path": "skills/code-explainer/SKILL.md",
-  "vendored_path": "vendor/microsoft/waza/skills/code-explainer",
-  "files": 1,
-  "source_url": "https://github.com/microsoft/waza/tree/0810fb7422e925155415d0c4d3f2d2cdd8c5b167/skills/code-explainer",
-  "commit": "0810fb7422e925155415d0c4d3f2d2cdd8c5b167",
-  "license": "MIT",
-  "stars": 1536,
-  "pushed_at": "2026-12-12T09:52:41Z",
-  "signals": {
-   "stars": 1536,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
-   "awesome_lists": 1,
-   "official": true
   }
  },
  {
@@ -28174,32 +27343,6 @@
   }
  },
  {
-  "name": "oma-docs",
-  "description": "Check documentation references, sync docs to code changes, and",
-  "category": "documentation",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-docs/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-docs",
-  "files": 2,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-docs",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "cli-demo-generator",
   "description": "Generates professional animated CLI demos as GIFs using VHS terminal recordings. Use to create terminal demos, record CLI workflows as GIFs, generate animated documentation, build demo tapes for README files, or showcase any command-line tool visually: record terminal / VHS tape / demo GIF / animate my CLI.",
   "category": "documentation",
@@ -28553,33 +27696,6 @@
   "vendored_path": "vendor/pbakaus/impeccable/.agent/skills/impeccable",
   "files": 60,
   "source_url": "https://github.com/pbakaus/impeccable/tree/6a5c946804d4429fbc04662917b5f1d1cd276be9/.agent/skills/impeccable",
-  "commit": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
-  "license": "Apache-2.0",
-  "stars": 125834,
-  "pushed_at": "2026-12-12T11:14:41Z",
-  "signals": {
-   "stars": 125834,
-   "skill_mentions": 3,
-   "repo_mentions": 10,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "impeccable",
-  "description": "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md).",
-  "category": "frontend-ui",
-  "tags": [
-   "mobile",
-   "security"
-  ],
-  "quality": 3,
-  "score": 10.55,
-  "repo": "pbakaus/impeccable",
-  "path": ".claude/skills/impeccable/SKILL.md",
-  "vendored_path": "vendor/pbakaus/impeccable/.claude/skills/impeccable",
-  "files": 60,
-  "source_url": "https://github.com/pbakaus/impeccable/tree/6a5c946804d4429fbc04662917b5f1d1cd276be9/.claude/skills/impeccable",
   "commit": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
   "license": "Apache-2.0",
   "stars": 125834,
@@ -32191,32 +31307,6 @@
   }
  },
  {
-  "name": "finalize",
-  "description": "Pre-ship gate — performs a manual review, verifies brief and tokens, applies the 10-pass finish bar, ranks findings by feedback hierarchy. Use when the user wants to ship, merge, or finalize a surface and needs a verdict (READY / NOT READY / BLOCKED) before committing. Invoke when the user asks for finalize on their UI, or mentions 'finalize' alongside design / UI / frontend work.",
-  "category": "frontend-ui",
-  "tags": [
-   "git-version-control"
-  ],
-  "quality": 3,
-  "score": 3.81,
-  "repo": "educlopez/ui-craft",
-  "path": "plugins/claude-directory/skills/finalize/SKILL.md",
-  "vendored_path": "vendor/educlopez/ui-craft/plugins/claude-directory/skills/finalize",
-  "files": 1,
-  "source_url": "https://github.com/educlopez/ui-craft/tree/3cd65c302ad295e0b96aa1b0617cb9de403bd2d6/plugins/claude-directory/skills/finalize",
-  "commit": "3cd65c302ad295e0b96aa1b0617cb9de403bd2d6",
-  "license": "MIT",
-  "stars": 518,
-  "pushed_at": "2026-12-11T02:23:25Z",
-  "signals": {
-   "stars": 518,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "scroll-craft",
   "description": "Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move. Create dimensional heroes with independent visual planes, restrained motion, and separate mobile composition. Use supplied photos and footage or generate photoreal assets through kie.ai, write semantic HTML, and verify desktop, mobile, and reduced-motion scroll states visually. Use for \"scrollcraft\", \"scroll craft\", \"layered hero\", \"premium hero\", \"cinematic hero\", \"scrollytelling\", \"scroll animation site\", \"a site where scrolling plays a video\", \"Apple-style landing page\", \"3D scroll world\", \"interactive landing page\", \"make my brand a scroll experience\", \"this looks like a template\", or requests for a distinctive website that feels like an experience rather than a document.",
   "category": "frontend-ui",
@@ -32850,34 +31940,6 @@
   }
  },
  {
-  "name": "github-automation",
-  "description": "GitHub workflow automation for issues, pull requests, CI, and releases. Use when: repository hosting actions are explicitly requested. Skip when: local git operations are sufficient or publishing is unauthorized.",
-  "category": "git-version-control",
-  "tags": [
-   "ci-cd-devops",
-   "agent-tooling",
-   "code-review-prs"
-  ],
-  "quality": 3,
-  "score": 6.27,
-  "repo": "ruvnet/ruflo",
-  "path": "v3/@claude-flow/codex/.agents/skills/github-automation/SKILL.md",
-  "vendored_path": "vendor/ruvnet/ruflo/v3/@claude-flow/codex/.agents/skills/github-automation",
-  "files": 1,
-  "source_url": "https://github.com/ruvnet/ruflo/tree/c509778f9c44eae601d848232682de4aa850a4b1/v3/@claude-flow/codex/.agents/skills/github-automation",
-  "commit": "c509778f9c44eae601d848232682de4aa850a4b1",
-  "license": "MIT",
-  "stars": 84189,
-  "pushed_at": "2026-12-12T21:38:18Z",
-  "signals": {
-   "stars": 84189,
-   "skill_mentions": 1,
-   "repo_mentions": 20,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "commit",
   "description": "Create well-formatted commits with conventional commit messages and emoji",
   "category": "git-version-control",
@@ -33222,34 +32284,6 @@
   }
  },
  {
-  "name": "aidd-vcs:01:commit",
-  "description": "Create an atomic git commit with conventional message format. Supports interactive mode (human-driven, may split commits, asks approval) and auto mode (agent-driven, no approval, single commit). Use when the user says \"commit\", \"git commit\", \"create a commit\", \"commit my changes\", \"commit and push\", or invokes `/commit`. Do NOT use for amending existing commits, force-pushing, rebasing, opening pull requests, or release tagging.",
-  "category": "git-version-control",
-  "tags": [
-   "testing-qa",
-   "languages-frameworks",
-   "coding-implementation"
-  ],
-  "quality": 4,
-  "score": 4.48,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/01-commit/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/01-commit",
-  "files": 4,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/01-commit",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "oma-scm",
   "description": "Manage Git branches, merges, conflicts, commits, and release baselines. Use for repository history and change-management operations.",
   "category": "git-version-control",
@@ -33486,33 +32520,6 @@
    "skill_mentions": 0,
    "repo_mentions": 1,
    "awesome_lists": 3,
-   "official": false
-  }
- },
- {
-  "name": "aidd-vcs:03:release-tag",
-  "description": "Cut a semver release by computing the next version from recent commits, generating annotated release notes from the template, validating with the user, then creating and pushing the git tag along with a bump commit. Use when the user says \"release\", \"tag\", \"tag this release\", \"bump version\", \"release v1.2.0\", \"cut a release\", or invokes `/release-tag`. Do NOT use for plain commits without a tag, opening pull requests, pushing a branch only, or amending existing tags.",
-  "category": "git-version-control",
-  "tags": [
-   "testing-qa",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/03-release-tag/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/03-release-tag",
-  "files": 4,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/03-release-tag",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
    "official": false
   }
  },
@@ -35527,33 +34534,6 @@
   }
  },
  {
-  "name": "melonjs-testing",
-  "description": "Use this skill to check that a melonJS game actually works before saying it does: running it in a headless browser, reading the console the engine writes, finding out which renderer the run got, driving the keyboard and the pointer, reading the game's state from outside, and taking a screenshot. Covers what a clean run looks like, the console lines that are noise, and why a game that passes on a software renderer has not been checked on a GPU. Triggers on: test the game, check it works, verify, does it run, headless, Playwright, Puppeteer, screenshot, console errors, end-to-end test, e2e, smoke test, automated test, CI, debug, nothing happens, blank screen, black screen, it does not work.",
-  "category": "languages-frameworks",
-  "tags": [
-   "debugging",
-   "ci-cd-devops"
-  ],
-  "quality": 3,
-  "score": 3.82,
-  "repo": "melonjs/melonJS",
-  "path": "packages/melonjs/skills/melonjs-testing/SKILL.md",
-  "vendored_path": "vendor/melonjs/melonJS/packages/melonjs/skills/melonjs-testing",
-  "files": 1,
-  "source_url": "https://github.com/melonjs/melonJS/tree/68d4100b101b01b1546eb8463bf1fd1929463a3f/packages/melonjs/skills/melonjs-testing",
-  "commit": "68d4100b101b01b1546eb8463bf1fd1929463a3f",
-  "license": "MIT",
-  "stars": 6556,
-  "pushed_at": "2026-12-12T13:56:14Z",
-  "signals": {
-   "stars": 6556,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
   "name": "melonjs-ui-and-text",
   "description": "Use this skill for HUDs, buttons, menus, options screens, dialogue panels, progress bars and on-screen text in melonJS. Covers UIBaseElement/UISpriteElement/UITextButton, UICheckbox, UISlider, ProgressBar, UIPanel (skins, layout, scrolling), keyboard and gamepad focus, Draggable and DropTarget, the floating screen-space container pattern, which of two overlapping panels gets the pointer, Text and BitmapText, web font loading, and NineSliceSprite panels. Triggers on: UI, HUD, button, checkbox, radio button, slider, volume slider, options menu, settings screen, scrolling list, UI skin, progress bar, health bar, menu, dialogue, moveToTop, onOver, onClick, bindKey, keyboard shortcut, Tween, animate a label, wavy text, glyphEffect, rainbow text, typewriter, visibleRatio, drag and drop, isDraggable, focus, fillStyle, fillGradient, gradient text, tint, font, fontface, wordWrapWidth, score display, fullscreen, requestFullscreen, fullscreen button.",
   "category": "languages-frameworks",
@@ -37484,33 +36464,6 @@
   }
  },
  {
-  "name": "oma-mobile",
-  "description": "Implement Flutter, React Native, native Swift, or native Kotlin",
-  "category": "mobile",
-  "tags": [
-   "frontend-ui",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-mobile/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-mobile",
-  "files": 20,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-mobile",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "appllama-app-design-skill",
   "description": "Build native-feeling, benchmark-quality mobile app screens (Expo / React Native). Use when designing or implementing any mobile UI — screens, flows, onboarding, paywalls, tab bars, sheets, settings, empty states — or when polishing motion, navigation, typography, dark mode, or perceived performance. Enforces Apple HIG fidelity, semantic colors, native controls, anti-slop discipline, navigation semantics (push vs replace, modal vs sheet vs overlay, the one-way doors where back must not exist), purposeful Reanimated motion, a full-motion simulator-verified iteration loop, and a study-real-apps-first workflow (pairs with the Appllama MCP). Trigger on \"build a screen\", \"make this screen better\", \"design the onboarding\", \"wire up this flow\", \"polish the UI\", \"make it feel native\", or any mobile design/implementation task.",
   "category": "mobile",
@@ -38213,34 +37166,6 @@
   "vendored_path": "vendor/ruvnet/ruflo/.agents/skills/performance-analysis",
   "files": 1,
   "source_url": "https://github.com/ruvnet/ruflo/tree/c509778f9c44eae601d848232682de4aa850a4b1/.agents/skills/performance-analysis",
-  "commit": "c509778f9c44eae601d848232682de4aa850a4b1",
-  "license": "MIT",
-  "stars": 84189,
-  "pushed_at": "2026-12-12T21:38:18Z",
-  "signals": {
-   "stars": 84189,
-   "skill_mentions": 1,
-   "repo_mentions": 20,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "performance-analysis",
-  "description": "Performance profiling, benchmarking, and optimization. Use when: slow operations, regressions, memory pressure, release validation. Skip when: early prototyping, documentation, configuration-only changes.",
-  "category": "performance",
-  "tags": [
-   "agent-tooling",
-   "ci-cd-devops",
-   "documentation"
-  ],
-  "quality": 3,
-  "score": 6.27,
-  "repo": "ruvnet/ruflo",
-  "path": "v3/@claude-flow/codex/.agents/skills/performance-analysis/SKILL.md",
-  "vendored_path": "vendor/ruvnet/ruflo/v3/@claude-flow/codex/.agents/skills/performance-analysis",
-  "files": 1,
-  "source_url": "https://github.com/ruvnet/ruflo/tree/c509778f9c44eae601d848232682de4aa850a4b1/v3/@claude-flow/codex/.agents/skills/performance-analysis",
   "commit": "c509778f9c44eae601d848232682de4aa850a4b1",
   "license": "MIT",
   "stars": 84189,
@@ -41026,144 +39951,6 @@
   }
  },
  {
-  "name": "aidd-dev:00:sdlc",
-  "description": "Pure orchestrator for the full AIDD development flow. Use when a human (or Gardener) needs to take a free-form request from idea to shipped code, end-to-end. Coordinates spec generation, planning, implementation, and review by composing other skills and agents. Holds no business logic of its own — every step is delegated.",
-  "category": "planning-specs",
-  "tags": [
-   "coding-implementation",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/00-sdlc/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/00-sdlc",
-  "files": 1,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/00-sdlc",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-dev:01:plan",
-  "description": "Generate technical implementation plans, define component behaviors, and extract design details from images.",
-  "category": "planning-specs",
-  "tags": [
-   "coding-implementation",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/01-plan/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/01-plan",
-  "files": 8,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/01-plan",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-pm:05:spec",
-  "description": "Generates and refines a project spec from a free-form human request. The spec is the immutable target a planner consumes. Use when starting a new run, when an existing spec needs refinement after review, or when a human wants to draft a spec collaboratively.",
-  "category": "planning-specs",
-  "tags": [
-   "testing-qa",
-   "languages-frameworks",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-pm/skills/05-spec/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-pm/skills/05-spec",
-  "files": 3,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-pm/skills/05-spec",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-refine:01:brainstorm",
-  "description": "Interactive brainstorming session to clarify and refine requests through iterative questioning. Use when user mentions unclear requirements, vague ideas, or needs clarification on features. Do NOT use for clear technical specs, implementation details, or when requirements are already well-defined.",
-  "category": "planning-specs",
-  "tags": [
-   "testing-qa",
-   "coding-implementation",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-refine/skills/01-brainstorm/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-refine/skills/01-brainstorm",
-  "files": 9,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-refine/skills/01-brainstorm",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "aidd-vcs:04:issue-create",
-  "description": "Create a tracker issue with the configured ticketing tool by gathering a thorough problem description, filling the team template, validating with the user, then opening it. Use when the user says \"new issue\", \"create an issue\", \"file a bug\", \"file an issue\", \"report bug\", \"open an issue\", or invokes `/issue-create`. Do NOT use for committing changes, opening pull requests, tagging releases, or commenting on existing issues.",
-  "category": "planning-specs",
-  "tags": [
-   "debugging",
-   "languages-frameworks",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/04-issue-create/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/04-issue-create",
-  "files": 5,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-vcs/skills/04-issue-create",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "01-plan",
   "description": "Turn a request, ticket, or file into a phased implementation plan. Use to plan a feature before building, or to turn a ticket into phases. Not for writing code or reviewing a diff.",
   "category": "planning-specs",
@@ -41356,30 +40143,6 @@
   "vendored_path": "vendor/first-fluke/oh-my-agent/.agents/skills/oma-pm",
   "files": 6,
   "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.agents/skills/oma-pm",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "oma-brainstorm",
-  "description": "Explore goals, constraints, and alternative approaches before",
-  "category": "planning-specs",
-  "tags": [],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-brainstorm/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-brainstorm",
-  "files": 2,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-brainstorm",
   "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
   "license": "MIT",
   "stars": 1507,
@@ -41972,32 +40735,6 @@
    "stars": 4134,
    "skill_mentions": 1,
    "repo_mentions": 30,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "refactor",
-  "description": "Refactor code có hệ thống dựa trên phương pháp luận của Martin Fowler. Sử dụng khi người dùng yêu cầu refactor code, cải thiện cấu trúc code, giảm nợ kỹ thuật, dọn code legacy, loại bỏ code smells, hoặc cải thiện khả năng duy trì code. Skill này hướng dẫn qua cách tiếp cận theo từng giai đoạn với nghiên cứu, lập kế hoạch, và triển khai tăng dần an toàn.",
-  "category": "refactoring-quality",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 6.88,
-  "repo": "luongnv89/claude-howto",
-  "path": "vi/03-skills/refactor/SKILL.md",
-  "vendored_path": "vendor/luongnv89/claude-howto/vi/03-skills/refactor",
-  "files": 1,
-  "source_url": "https://github.com/luongnv89/claude-howto/tree/c537d312bff407d0cc914e5f91bbf11806c4e93e/vi/03-skills/refactor",
-  "commit": "c537d312bff407d0cc914e5f91bbf11806c4e93e",
-  "license": "MIT",
-  "stars": 48001,
-  "pushed_at": "2026-12-12T14:32:53Z",
-  "signals": {
-   "stars": 48001,
-   "skill_mentions": 1,
-   "repo_mentions": 1,
    "awesome_lists": 1,
    "official": false
   }
@@ -42922,33 +41659,6 @@
   }
  },
  {
-  "name": "oma-refactor",
-  "description": "Restructure existing code while preserving observable behavior. Use",
-  "category": "refactoring-quality",
-  "tags": [
-   "api-backend",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "first-fluke/oh-my-agent",
-  "path": ".claude-plugin/directory/skills/oma-refactor/SKILL.md",
-  "vendored_path": "vendor/first-fluke/oh-my-agent/.claude-plugin/directory/skills/oma-refactor",
-  "files": 4,
-  "source_url": "https://github.com/first-fluke/oh-my-agent/tree/060d77d29a2c1af6166c457c10a2f7049013f87c/.claude-plugin/directory/skills/oma-refactor",
-  "commit": "060d77d29a2c1af6166c457c10a2f7049013f87c",
-  "license": "MIT",
-  "stars": 1507,
-  "pushed_at": "2026-12-12T13:03:25Z",
-  "signals": {
-   "stars": 1507,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "principle-outcome-oriented-execution",
   "description": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
   "category": "refactoring-quality",
@@ -43049,34 +41759,6 @@
    "skill_mentions": 0,
    "repo_mentions": 0,
    "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "code-quality-analyzer",
-  "description": "Triggered when the user submits code or requests a comprehensive code quality analysis. Automatically performs static analysis, code review, and quality scoring. Analysis covers coding standards, potential bugs, performance issues, and security vulnerabilities. Trigger phrases include \"analyze code quality\", \"comprehensive check\", \"code score\".",
-  "category": "refactoring-quality",
-  "tags": [
-   "coding-implementation",
-   "testing-qa",
-   "ci-cd-devops"
-  ],
-  "quality": 3,
-  "score": 3.59,
-  "repo": "alibaba/skill-up",
-  "path": "e2e/testdata/full-report-pipeline/SKILL.md",
-  "vendored_path": "vendor/alibaba/skill-up/e2e/testdata/full-report-pipeline",
-  "files": 15,
-  "source_url": "https://github.com/alibaba/skill-up/tree/2c2b103cd979f0f364e105a953182a554a0d72b9/e2e/testdata/full-report-pipeline",
-  "commit": "2c2b103cd979f0f364e105a953182a554a0d72b9",
-  "license": "Apache-2.0",
-  "stars": 1562,
-  "pushed_at": "2026-12-11T10:56:05Z",
-  "signals": {
-   "stars": 1562,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
-   "awesome_lists": 1,
    "official": false
   }
  },
@@ -43228,34 +41910,6 @@
   "vendored_path": "vendor/affaan-m/ECC/.kiro/skills/django-security",
   "files": 1,
   "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.kiro/skills/django-security",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 4,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "django-security",
-  "description": "Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations. Use when reviewing Django authentication, authorization, input handling, or deployment settings.",
-  "category": "security",
-  "tags": [
-   "api-backend",
-   "ci-cd-devops",
-   "refactoring-quality"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "pi/core/skills/django-security/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/pi/core/skills/django-security",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/django-security",
   "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
   "license": "MIT",
   "stars": 321910,
@@ -44122,6 +42776,58 @@
   }
  },
  {
+  "name": "secure-workflow-guide",
+  "description": "Guides through Trail of Bits' 5-step secure development workflow. Runs Slither scans, checks special features (upgradeability/ERC conformance/token integration), generates visual security diagrams, helps document security properties for fuzzing/verification, and reviews manual security areas. Use when securing a smart contract end to end rather than hunting one bug, checking a project on every check-in or before deployment, triaging a Slither report, or asking where to start on smart contract security.",
+  "category": "security",
+  "tags": [
+   "documentation",
+   "testing-qa",
+   "debugging"
+  ],
+  "quality": 3,
+  "score": 7.99,
+  "repo": "trailofbits/skills",
+  "path": "plugins/building-secure-contracts/skills/secure-workflow-guide/SKILL.md",
+  "vendored_path": "vendor/trailofbits/skills/plugins/building-secure-contracts/skills/secure-workflow-guide",
+  "files": 5,
+  "source_url": "https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/building-secure-contracts/skills/secure-workflow-guide",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "license": "CC-BY-SA-4.0",
+  "stars": 8791,
+  "pushed_at": "2026-12-10T13:01:06Z",
+  "signals": {
+   "stars": 8791,
+   "skill_mentions": 0,
+   "repo_mentions": 11,
+   "awesome_lists": 4,
+   "official": true
+  }
+ },
+ {
+  "name": "solana-vulnerability-scanner",
+  "description": "Scans Solana programs for 6 critical vulnerabilities including arbitrary CPI, improper PDA validation, missing signer/ownership checks, and sysvar spoofing. Use when auditing Solana/Anchor programs.",
+  "category": "security",
+  "tags": [],
+  "quality": 3,
+  "score": 7.99,
+  "repo": "trailofbits/skills",
+  "path": "plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md",
+  "vendored_path": "vendor/trailofbits/skills/plugins/building-secure-contracts/skills/solana-vulnerability-scanner",
+  "files": 4,
+  "source_url": "https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/building-secure-contracts/skills/solana-vulnerability-scanner",
+  "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "license": "CC-BY-SA-4.0",
+  "stars": 8791,
+  "pushed_at": "2026-12-10T13:01:06Z",
+  "signals": {
+   "stars": 8791,
+   "skill_mentions": 0,
+   "repo_mentions": 11,
+   "awesome_lists": 4,
+   "official": true
+  }
+ },
+ {
   "name": "hosted",
   "description": "Hosted Claude Security: list what it has open for this repository, show one of its findings from a link or an ID (also to fix it), check on a project, or say how to add this repository. Load it before reading from a Claude Security connector or MCP tool: when the user asks about hosted Claude Security projects or findings, or pastes a claude.ai/security link, a find_... ID, or a prompt copied from Claude Security. Not for resolving or reopening a finding, nor for a project's documents.",
   "category": "security",
@@ -44819,32 +43525,6 @@
   }
  },
  {
-  "name": "security-audit",
-  "description": "Security scanning and vulnerability detection. Use when: authentication, authorization, payment processing, user data. Skip when: read-only operations, internal tooling.",
-  "category": "security",
-  "tags": [
-   "agent-tooling"
-  ],
-  "quality": 3,
-  "score": 6.27,
-  "repo": "ruvnet/ruflo",
-  "path": "v3/@claude-flow/codex/.agents/skills/security-audit/SKILL.md",
-  "vendored_path": "vendor/ruvnet/ruflo/v3/@claude-flow/codex/.agents/skills/security-audit",
-  "files": 1,
-  "source_url": "https://github.com/ruvnet/ruflo/tree/c509778f9c44eae601d848232682de4aa850a4b1/v3/@claude-flow/codex/.agents/skills/security-audit",
-  "commit": "c509778f9c44eae601d848232682de4aa850a4b1",
-  "license": "MIT",
-  "stars": 84189,
-  "pushed_at": "2026-12-12T21:38:18Z",
-  "signals": {
-   "stars": 84189,
-   "skill_mentions": 1,
-   "repo_mentions": 20,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "security-guidance",
   "description": "Use when installing or tuning the PreToolUse security hook that warns before Claude writes command injection, XSS, SQL injection, unsafe deserialization, eval or GitHub Actions injection. Warns once per file and rule; ENABLE_SECURITY_REMINDER=0 turns it off.",
   "category": "security",
@@ -44910,33 +43590,6 @@
   "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-lfi",
   "files": 1,
   "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-lfi",
-  "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
-  "license": "MIT",
-  "stars": 37902,
-  "pushed_at": "2026-12-12T19:05:16Z",
-  "signals": {
-   "stars": 37902,
-   "skill_mentions": 0,
-   "repo_mentions": 4,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "hunt-llm-ai",
-  "description": "Hunt LLM/AI feature bugs — prompt injection, indirect injection, exfiltration via tool-use/markdown, ASCII smuggling, agentic AI security (OWASP Agentic Apps 2026, ASI01-ASI10). Patterns: direct injection ('ignore previous instructions'), indirect injection via documents/web pages/email the model reads, ASCII smuggling (Unicode Tags block U+E0000-U+E007F, invisible to humans, decoded by the model), tool-use exfiltration (model has fetch/browse tool, attacker injects OOB URL, model exfils chat history/secrets), markdown-image zero-click exfil, system-prompt extraction, IDOR-via-AI (cross-tenant data). Targets: chatbots, RAG, summarizers, agentic copilots, MCP tools. Detection: any LLM-backed endpoint, doc upload triggering AI processing, autonomous agent with tools. Validate: OOB/Collaborator callback for exfil, verbatim-reproducible system-prompt leak (run twice), verifiable cross-tenant leak or RCE. Confabulation is NOT a finding. Use when hunting AI features, chatbots, RAG, agentic systems, MCP.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "documentation"
-  ],
-  "quality": 4,
-  "score": 6.18,
-  "repo": "elementalsouls/Claude-BugHunter",
-  "path": "skills/hunt-llm-ai/SKILL.md",
-  "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-llm-ai",
-  "files": 1,
-  "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-llm-ai",
   "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
   "license": "MIT",
   "stars": 37902,
@@ -45329,33 +43982,6 @@
   }
  },
  {
-  "name": "hunt-dom",
-  "description": "Hunt client-side DOM vulnerabilities — DOM Clobbering (overwrite JS globals via HTML injection), PostMessage hijacking (missing origin check), Service Worker abuse (intercept requests from same-origin script), CSS Injection/Exfiltration (attribute selectors → token char-by-char via OOB), client-side template injection, dangerouslySetInnerHTML. Grounded in named public research: Gareth Heyes / PortSwigger DOM-clobbering + DOM-Invader, Michał Bentkowski DOMPurify clobbering bypasses, jQuery htmlPrefilter XSS (CVE-2020-11022 / CVE-2020-11023), d0nut CSS-exfil research. Use when hunting DOM-XSS, client-side auth bypass, or token exfiltration without server-side interaction.",
-  "category": "security",
-  "tags": [
-   "api-backend",
-   "coding-implementation"
-  ],
-  "quality": 4,
-  "score": 6.18,
-  "repo": "elementalsouls/Claude-BugHunter",
-  "path": "skills/hunt-dom/SKILL.md",
-  "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-dom",
-  "files": 1,
-  "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-dom",
-  "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
-  "license": "MIT",
-  "stars": 37902,
-  "pushed_at": "2026-12-12T19:05:16Z",
-  "signals": {
-   "stars": 37902,
-   "skill_mentions": 0,
-   "repo_mentions": 4,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "hunt-exceptional-conditions",
   "description": "Hunt mishandling of exceptional conditions — feed an endpoint malformed/unexpected input (wrong type, broken JSON, oversized field, null byte) and make it fail OPEN or leak internals: a verbose stack-trace / framework error page that discloses ORM internals, server file paths, library versions, or a language traceback. Use on any input-accepting endpoint (JSON APIs, forms, query params). Medium-High when the leak exposes internal structure that arms a deeper attack.",
   "category": "security",
@@ -45543,34 +44169,6 @@
   }
  },
  {
-  "name": "hunt-html-injection",
-  "description": "Hunt HTML Injection — user-supplied input is rendered as raw HTML in the response without sanitisation, allowing an attacker to inject arbitrary HTML tags (but not necessarily JavaScript). Lower severity than XSS but enables phishing, UI manipulation, and credential harvesting via injected forms. Use when testing text-display surfaces (search results, profile fields, comments, error messages, feedback forms). For markup that executes JavaScript, escalate to hunt-xss.",
-  "category": "security",
-  "tags": [
-   "testing-qa",
-   "performance",
-   "languages-frameworks"
-  ],
-  "quality": 4,
-  "score": 6.18,
-  "repo": "elementalsouls/Claude-BugHunter",
-  "path": "skills/hunt-html-injection/SKILL.md",
-  "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-html-injection",
-  "files": 1,
-  "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-html-injection",
-  "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
-  "license": "MIT",
-  "stars": 37902,
-  "pushed_at": "2026-12-12T19:05:16Z",
-  "signals": {
-   "stars": 37902,
-   "skill_mentions": 0,
-   "repo_mentions": 4,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "hunt-http-smuggling",
   "description": "Hunt HTTP request smuggling (CL.TE, TE.CL, H2.CL, H2.TE). Cause: front-end proxy and back-end server disagree on where one request ends and the next begins (Content-Length vs Transfer-Encoding header parsing inconsistency). CL.TE: front-end uses CL, back uses TE → smuggle by sending TE: chunked but with body that fits CL count. TE.CL: opposite. H2.CL: HTTP/2 downgrade, smuggle CL into HTTP/1.1 back-end. Detection tools: Burp HTTP Request Smuggler extension, smuggler.py, h2csmuggler. Confirm: time-delay technique (smuggled GET with 30s timeout) — if front-end returns slow on next victim request, smuggling works. Validate: cache poisoning chain (smuggle request that gets cached for victim), credential theft (smuggle X-Forwarded-For override that captures next user's cookies), bypass auth (smuggled internal-path request). Real paid examples from major CDN deployments. Use when hunting H1 paid programs running CDN+origin stacks, when targeting load balancer / WAF bypass.",
   "category": "security",
@@ -45638,6 +44236,86 @@
   "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-k8s",
   "files": 1,
   "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-k8s",
+  "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
+  "license": "MIT",
+  "stars": 37902,
+  "pushed_at": "2026-12-12T19:05:16Z",
+  "signals": {
+   "stars": 37902,
+   "skill_mentions": 0,
+   "repo_mentions": 4,
+   "awesome_lists": 1,
+   "official": false
+  }
+ },
+ {
+  "name": "hunt-laravel",
+  "description": "Hunt Laravel specific vulnerabilities — Debug mode leakage (APP_DEBUG=true exposes full stack trace + env vars), Laravel Telescope/Horizon dashboard unauthorized access, Ignition RCE (CVE-2021-3129), Signed URL manipulation, Queue Worker abuse, mass assignment via Eloquent, deserialization via cookies, .env file exposure. Use when target runs Laravel (PHP) — detected via X-Powered-By, Laravel session cookies, or /storage/ paths.",
+  "category": "security",
+  "tags": [
+   "debugging",
+   "languages-frameworks"
+  ],
+  "quality": 4,
+  "score": 6.18,
+  "repo": "elementalsouls/Claude-BugHunter",
+  "path": "skills/hunt-laravel/SKILL.md",
+  "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-laravel",
+  "files": 1,
+  "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-laravel",
+  "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
+  "license": "MIT",
+  "stars": 37902,
+  "pushed_at": "2026-12-12T19:05:16Z",
+  "signals": {
+   "stars": 37902,
+   "skill_mentions": 0,
+   "repo_mentions": 4,
+   "awesome_lists": 1,
+   "official": false
+  }
+ },
+ {
+  "name": "hunt-mfa-bypass",
+  "description": "Hunt MFA / 2FA bypass — 7 distinct patterns. (1) MFA not enforced on sensitive endpoints (password change, email change accept without MFA challenge), (2) MFA-step skip via direct navigation to post-login URL, (3) MFA-token replay (same code accepted twice), (4) brute-force the 6-digit OTP without rate limit (10^6 attempts at server speed), (5) race condition on OTP validation, (6) recovery-code dump via /api/me, (7) backup factor downgrade (SMS factor with no rate limit). Plus the chain: cookie theft + password oracle + no step-up = ATO without MFA challenge. Detection: trace auth flow in Burp, find every state transition, check if MFA is middleware-gated vs per-endpoint, check OTP entropy and rate limit on OTP-validate. Validate: attacker session reaching post-MFA state. Use when hunting auth bypass, MFA flows, chaining primitives toward ATO.",
+  "category": "security",
+  "tags": [
+   "coding-implementation"
+  ],
+  "quality": 4,
+  "score": 6.18,
+  "repo": "elementalsouls/Claude-BugHunter",
+  "path": "skills/hunt-mfa-bypass/SKILL.md",
+  "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-mfa-bypass",
+  "files": 1,
+  "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-mfa-bypass",
+  "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
+  "license": "MIT",
+  "stars": 37902,
+  "pushed_at": "2026-12-12T19:05:16Z",
+  "signals": {
+   "stars": 37902,
+   "skill_mentions": 0,
+   "repo_mentions": 4,
+   "awesome_lists": 1,
+   "official": false
+  }
+ },
+ {
+  "name": "hunt-nextjs",
+  "description": "Hunt Next.js specific vulnerabilities — Server Actions arbitrary function execution, Middleware auth bypass via static asset paths, ISR cache poisoning, Image Optimization SSRF (/_next/image), RSC payload leakage, getServerSideProps injection, source map exposure, debug endpoint leakage. Use when target runs Next.js 13/14/15 or any React SSR framework.",
+  "category": "security",
+  "tags": [
+   "api-backend",
+   "debugging"
+  ],
+  "quality": 4,
+  "score": 6.18,
+  "repo": "elementalsouls/Claude-BugHunter",
+  "path": "skills/hunt-nextjs/SKILL.md",
+  "vendored_path": "vendor/elementalsouls/Claude-BugHunter/skills/hunt-nextjs",
+  "files": 1,
+  "source_url": "https://github.com/elementalsouls/Claude-BugHunter/tree/48b07c80a2cdf00e66ec542b1d292f3f4a2248fc/skills/hunt-nextjs",
   "commit": "48b07c80a2cdf00e66ec542b1d292f3f4a2248fc",
   "license": "MIT",
   "stars": 37902,
@@ -46124,30 +44802,6 @@
   }
  },
  {
-  "name": "security-threat-hunting",
-  "description": "Hypothesis-driven threat hunting in Elastic Security using iterative ES|QL exploration. Covers IOC search, anomaly identification, baseline comparison, lateral movement tracking, and turning hunt findings into cases and detection rules. Use when running a proactive hunt, investigating suspicious activity patterns, searching for indicators of compromise, or looking for rare events in security telemetry.",
-  "category": "security",
-  "tags": [],
-  "quality": 4,
-  "score": 5.72,
-  "repo": "elastic/agent-skills",
-  "path": "plugins/security/skills/threat-hunting/SKILL.md",
-  "vendored_path": "vendor/elastic/agent-skills/plugins/security/skills/threat-hunting",
-  "files": 3,
-  "source_url": "https://github.com/elastic/agent-skills/tree/c0a85e3f7d409db057fece802660627cecf7022c/plugins/security/skills/threat-hunting",
-  "commit": "c0a85e3f7d409db057fece802660627cecf7022c",
-  "license": "Apache-2.0",
-  "stars": 619,
-  "pushed_at": "2026-12-11T21:51:21Z",
-  "signals": {
-   "stars": 619,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 1,
-   "official": true
-  }
- },
- {
   "name": "owasp-asi",
   "description": "OWASP Top 10 for Agentic Applications 2026 (ASI) classification framework. Use for mapping security findings to standardized risk categories.",
   "category": "security",
@@ -46198,34 +44852,6 @@
    "skill_mentions": 0,
    "repo_mentions": 1,
    "awesome_lists": 2,
-   "official": false
-  }
- },
- {
-  "name": "ctf-reverse",
-  "description": "Provides reverse engineering techniques for CTF challenges. Use when the main job is to understand how a compiled, obfuscated, packed, or virtualized target works before exploiting or solving it, including binaries, APKs, WASM, firmware, custom VMs, bytecode, game clients, malware-like loaders, and anti-debug or anti-analysis logic. Do not use it when the vulnerability is already understood and the remaining task is exploitation; use pwn instead. Do not use it for pure web workflows, log or disk forensics, or standalone crypto problems unless reversing the implementation is the real blocker.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "languages-frameworks",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 5.51,
-  "repo": "ljagiello/ctf-skills",
-  "path": "ctf-reverse/SKILL.md",
-  "vendored_path": "vendor/ljagiello/ctf-skills/ctf-reverse",
-  "files": 23,
-  "source_url": "https://github.com/ljagiello/ctf-skills/tree/dc851bc2769c118bc3445fc002ea0c7bc002d3e7/ctf-reverse",
-  "commit": "dc851bc2769c118bc3445fc002ea0c7bc002d3e7",
-  "license": "MIT",
-  "stars": 3877,
-  "pushed_at": "2026-12-05T20:23:35Z",
-  "signals": {
-   "stars": 3877,
-   "skill_mentions": 1,
-   "repo_mentions": 2,
-   "awesome_lists": 0,
    "official": false
   }
  },
@@ -46294,30 +44920,6 @@
   "vendored_path": "vendor/zhaoxuya520/reverse-skill/skills/binary-ninja-reverse",
   "files": 2,
   "source_url": "https://github.com/zhaoxuya520/reverse-skill/tree/b972ad0e90f26d8f044828f004da22a4a585da12/skills/binary-ninja-reverse",
-  "commit": "b972ad0e90f26d8f044828f004da22a4a585da12",
-  "license": "MIT",
-  "stars": 46148,
-  "pushed_at": "2026-11-14T13:59:55Z",
-  "signals": {
-   "stars": 46148,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "email-security",
-  "description": "Use for authorized email security review including phishing analysis, header authentication (SPF/DKIM/DMARC), BEC patterns, and mailbox token abuse research.",
-  "category": "security",
-  "tags": [],
-  "quality": 3,
-  "score": 5.49,
-  "repo": "zhaoxuya520/reverse-skill",
-  "path": "skills/email-security/SKILL.md",
-  "vendored_path": "vendor/zhaoxuya520/reverse-skill/skills/email-security",
-  "files": 2,
-  "source_url": "https://github.com/zhaoxuya520/reverse-skill/tree/b972ad0e90f26d8f044828f004da22a4a585da12/skills/email-security",
   "commit": "b972ad0e90f26d8f044828f004da22a4a585da12",
   "license": "MIT",
   "stars": 46148,
@@ -46614,59 +45216,6 @@
    "repo_mentions": 2,
    "awesome_lists": 2,
    "official": false
-  }
- },
- {
-  "name": "security-alert-analysis",
-  "description": "Investigate a specific Elastic Security detection alert: gather context, assess entity risk, classify the threat, document findings, and optionally acknowledge. Use when triaging a single known alert, performing SOC investigation, or following up after the security-alert-triage skill identifies a group to investigate.",
-  "category": "security",
-  "tags": [
-   "documentation"
-  ],
-  "quality": 3,
-  "score": 5.12,
-  "repo": "elastic/agent-skills",
-  "path": "plugins/security/skills/alert-analysis/SKILL.md",
-  "vendored_path": "vendor/elastic/agent-skills/plugins/security/skills/alert-analysis",
-  "files": 2,
-  "source_url": "https://github.com/elastic/agent-skills/tree/c0a85e3f7d409db057fece802660627cecf7022c/plugins/security/skills/alert-analysis",
-  "commit": "c0a85e3f7d409db057fece802660627cecf7022c",
-  "license": "Apache-2.0",
-  "stars": 619,
-  "pushed_at": "2026-12-11T21:51:21Z",
-  "signals": {
-   "stars": 619,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 1,
-   "official": true
-  }
- },
- {
-  "name": "security-case-management",
-  "description": "Create, search, update, and manage SOC cases via the Kibana Cases API. Use when tracking incidents, linking alerts to cases, adding investigation notes, or managing triage output.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "api-backend"
-  ],
-  "quality": 3,
-  "score": 5.12,
-  "repo": "elastic/agent-skills",
-  "path": "plugins/security/skills/case-management/SKILL.md",
-  "vendored_path": "vendor/elastic/agent-skills/plugins/security/skills/case-management",
-  "files": 4,
-  "source_url": "https://github.com/elastic/agent-skills/tree/c0a85e3f7d409db057fece802660627cecf7022c/plugins/security/skills/case-management",
-  "commit": "c0a85e3f7d409db057fece802660627cecf7022c",
-  "license": "Apache-2.0",
-  "stars": 619,
-  "pushed_at": "2026-12-11T21:51:21Z",
-  "signals": {
-   "stars": 619,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 1,
-   "official": true
   }
  },
  {
@@ -47347,33 +45896,6 @@
   }
  },
  {
-  "name": "analyzing-cloud-storage-access-patterns",
-  "description": "Detect abnormal access in AWS S3, GCS, and Azure Blob Storage by analyzing CloudTrail Data Events, GCS audit logs, and Azure Storage Analytics for after-hours bulk downloads, new-IP access, and API-call spikes (e.g. GetObject) via statistical baselines and time-series anomaly detection. Use when investigating suspected cloud data exfiltration or building related detection rules.",
-  "category": "security",
-  "tags": [
-   "data-databases",
-   "api-backend"
-  ],
-  "quality": 3,
-  "score": 4.42,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/analyzing-cloud-storage-access-patterns/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/analyzing-cloud-storage-access-patterns",
-  "files": 4,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/analyzing-cloud-storage-access-patterns",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 0,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "analyzing-docker-container-forensics",
   "description": "Investigate compromised Docker containers by analyzing images, layers,",
   "category": "security",
@@ -47453,32 +45975,6 @@
   }
  },
  {
-  "name": "analyzing-network-packets-with-scapy",
-  "description": "Use Scapy to craft, send, sniff, and dissect TCP/UDP/ICMP/DNS packets, analyze pcap files, implement SYN scans, and detect anomalous traffic such as fragmented or malformed packets. Use when performing authorized network reconnaissance, protocol-level forensic analysis, or building traffic anomaly detection during security testing.",
-  "category": "security",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 4.42,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/analyzing-network-packets-with-scapy/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/analyzing-network-packets-with-scapy",
-  "files": 4,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/analyzing-network-packets-with-scapy",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 0,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "offensive-mobile",
   "description": "Mobile (Android + iOS) application penetration testing methodology. Covers static analysis (apktool/jadx for Android, class-dump/Hopper/IDA for iOS), dynamic instrumentation with Frida and Objection, SSL pinning bypass strategies, root/jailbreak detection bypass, deep-link / URL-scheme abuse, exported component attacks (Android activities, services, providers, receivers; iOS XPC, URL schemes, universal links), insecure data storage (SharedPrefs, KeyStore misuse, NSUserDefaults, Keychain ACL bypass), IPC / Intent redirection, WebView vulnerabilities (JavaScriptInterface, file:// access), Firebase/AWS/Azure misconfiguration leakage, mobile API testing, biometric/Face ID/Touch ID bypass, app-cloning and runtime patching, and mobile malware/RAT analysis primitives. Use for mobile pentest, bug bounty mobile triage, or app-store reconnaissance.",
   "category": "security",
@@ -47519,33 +46015,6 @@
   "vendored_path": "vendor/SnailSploit/Claude-Red/Skills/ai/offensive-ai-security",
   "files": 1,
   "source_url": "https://github.com/SnailSploit/Claude-Red/tree/6196ba7464662de34e8744d359f175d1a7bca530/Skills/ai/offensive-ai-security",
-  "commit": "6196ba7464662de34e8744d359f175d1a7bca530",
-  "license": "MIT",
-  "stars": 12113,
-  "pushed_at": "2026-11-17T14:13:12Z",
-  "signals": {
-   "stars": 12113,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "offensive-api-abuse",
-  "description": "Advanced API exploitation methodology focused on business logic abuse and sophisticated attack patterns that bypass traditional security controls. Covers business logic bypass through API call chaining and workflow manipulation. Addresses GraphQL-specific attacks including batching for credential brute-force, query depth exploitation, and introspection abuse. Includes pagination exploitation for data exfiltration, webhook hijacking for SSRF and data interception, and resource exhaustion through algorithmic complexity attacks. Covers race conditions in API transactions using parallel request techniques. Provides comprehensive JWT manipulation including algorithm confusion, kid injection, jku/x5u abuse, and claim tampering. Details API key leakage detection across source repositories, client-side code, and error messages. Covers undocumented endpoint discovery through predictable naming, debug routes, and source map analysis. Tooling includes Arjun, ParamSpider, jwt_tool, and GraphQL Voyager. Designed for authorized penetration testers targeting business logic layers that automated scanners miss.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 4.38,
-  "repo": "SnailSploit/Claude-Red",
-  "path": "Skills/api/offensive-api-abuse/SKILL.md",
-  "vendored_path": "vendor/SnailSploit/Claude-Red/Skills/api/offensive-api-abuse",
-  "files": 1,
-  "source_url": "https://github.com/SnailSploit/Claude-Red/tree/6196ba7464662de34e8744d359f175d1a7bca530/Skills/api/offensive-api-abuse",
   "commit": "6196ba7464662de34e8744d359f175d1a7bca530",
   "license": "MIT",
   "stars": 12113,
@@ -47655,61 +46124,6 @@
   "vendored_path": "vendor/SnailSploit/Claude-Red/Skills/cicd/offensive-cicd-pipeline",
   "files": 1,
   "source_url": "https://github.com/SnailSploit/Claude-Red/tree/6196ba7464662de34e8744d359f175d1a7bca530/Skills/cicd/offensive-cicd-pipeline",
-  "commit": "6196ba7464662de34e8744d359f175d1a7bca530",
-  "license": "MIT",
-  "stars": 12113,
-  "pushed_at": "2026-11-17T14:13:12Z",
-  "signals": {
-   "stars": 12113,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "offensive-cicd-secrets",
-  "description": "Comprehensive secrets extraction methodology targeting CI/CD environments across all major platforms. Covers environment variable extraction from build contexts, exploitation of vault and secrets-manager misconfigurations (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager), runner and agent token abuse for lateral movement, OIDC federation attacks exploiting trust relationships between CI/CD providers and cloud platforms, build log leakage analysis for inadvertently exposed credentials, cache poisoning techniques for credential exfiltration, platform-specific credential store exploitation (GitHub Actions secrets, GitLab CI variables, Jenkins credential providers), service connection and service account abuse in Azure DevOps and GCP, and Docker registry credential theft from build environments. Maps to MITRE ATT&CK T1552 (Unsecured Credentials) and its sub-techniques. Each section provides enumeration procedures, extraction techniques, and post-exploitation pivoting guidance for using recovered secrets to expand access.",
-  "category": "security",
-  "tags": [
-   "ci-cd-devops",
-   "cloud-infra",
-   "git-version-control"
-  ],
-  "quality": 3,
-  "score": 4.38,
-  "repo": "SnailSploit/Claude-Red",
-  "path": "Skills/cicd/offensive-cicd-secrets/SKILL.md",
-  "vendored_path": "vendor/SnailSploit/Claude-Red/Skills/cicd/offensive-cicd-secrets",
-  "files": 1,
-  "source_url": "https://github.com/SnailSploit/Claude-Red/tree/6196ba7464662de34e8744d359f175d1a7bca530/Skills/cicd/offensive-cicd-secrets",
-  "commit": "6196ba7464662de34e8744d359f175d1a7bca530",
-  "license": "MIT",
-  "stars": 12113,
-  "pushed_at": "2026-11-17T14:13:12Z",
-  "signals": {
-   "stars": 12113,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "offensive-cloud",
-  "description": "Cloud security attack methodology covering AWS, Azure, and GCP. Includes credential harvesting (IMDS, ~/.aws, env vars, leaked CI secrets, instance roles), enumeration with cloud-specific tools (pacu, ScoutSuite, Prowler, ROADtools, gcp_enum), privilege escalation paths (IAM PassRole, AssumeRole chains, Lambda/Functions privilege flips, Azure Owner-on-self, GCP serviceAccountTokenCreator), persistence techniques (IAM user/key creation, AAD app registration, GCP svc account key creation, EventBridge/Logic Apps backdoors), data exfiltration (S3/Blob/GCS, snapshot share, RDS/CosmosDB/Cloud SQL exfil), cloud-native lateral movement (cross-account assume, Azure AD multi-tenant, GCP project hierarchy), serverless attacks (Lambda env vars, layer hijack, Step Functions), Kubernetes-on-cloud (EKS/AKS/GKE-specific paths to node and AWS metadata), and CSPM evasion (CloudTrail blind spots, GuardDuty mute, Sentinel rule shaping). Use when the engagement scope is cloud accounts, when you've stolen cloud credentials, or when assessing cloud posture.",
-  "category": "security",
-  "tags": [
-   "ci-cd-devops",
-   "data-databases"
-  ],
-  "quality": 3,
-  "score": 4.38,
-  "repo": "SnailSploit/Claude-Red",
-  "path": "Skills/cloud/offensive-cloud/SKILL.md",
-  "vendored_path": "vendor/SnailSploit/Claude-Red/Skills/cloud/offensive-cloud",
-  "files": 1,
-  "source_url": "https://github.com/SnailSploit/Claude-Red/tree/6196ba7464662de34e8744d359f175d1a7bca530/Skills/cloud/offensive-cloud",
   "commit": "6196ba7464662de34e8744d359f175d1a7bca530",
   "license": "MIT",
   "stars": 12113,
@@ -48138,61 +46552,6 @@
   "vendored_path": "vendor/ljagiello/ctf-skills/ctf-crypto",
   "files": 20,
   "source_url": "https://github.com/ljagiello/ctf-skills/tree/dc851bc2769c118bc3445fc002ea0c7bc002d3e7/ctf-crypto",
-  "commit": "dc851bc2769c118bc3445fc002ea0c7bc002d3e7",
-  "license": "MIT",
-  "stars": 3877,
-  "pushed_at": "2026-12-05T20:23:35Z",
-  "signals": {
-   "stars": 3877,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "ctf-pwn",
-  "description": "Provides binary exploitation techniques for CTF challenges. Use when you already have a vulnerable native target or service and need to turn memory corruption or low-level primitives into code execution or privilege escalation, such as buffer overflows, format strings, heap bugs, ROP, ret2libc, shellcode, kernel exploitation, seccomp bypass, sandbox escape, or Windows/Linux exploit chains. Do not use it when the main blocker is understanding what the binary does; use reverse engineering first. Do not use it for pure web bugs, disk or packet forensics, or standalone crypto/math challenges.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "cloud-infra",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 4.01,
-  "repo": "ljagiello/ctf-skills",
-  "path": "ctf-pwn/SKILL.md",
-  "vendored_path": "vendor/ljagiello/ctf-skills/ctf-pwn",
-  "files": 71,
-  "source_url": "https://github.com/ljagiello/ctf-skills/tree/dc851bc2769c118bc3445fc002ea0c7bc002d3e7/ctf-pwn",
-  "commit": "dc851bc2769c118bc3445fc002ea0c7bc002d3e7",
-  "license": "MIT",
-  "stars": 3877,
-  "pushed_at": "2026-12-05T20:23:35Z",
-  "signals": {
-   "stars": 3877,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "ctf-web",
-  "description": "Provides web exploitation techniques for CTF challenges. Use when the target is primarily an HTTP application, API, browser client, template engine, identity flow, or smart-contract frontend/backend surface, including XSS, SQLi, SSTI, SSRF, XXE, JWT, auth bypass, file upload, request smuggling, OAuth/OIDC, SAML, prototype pollution, and similar web bugs. Do not use it for native binary memory corruption, reverse engineering of standalone executables, disk or memory forensics, or pure cryptanalysis unless the web flaw is still the main path to the flag.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "frontend-ui"
-  ],
-  "quality": 3,
-  "score": 4.01,
-  "repo": "ljagiello/ctf-skills",
-  "path": "ctf-web/SKILL.md",
-  "vendored_path": "vendor/ljagiello/ctf-skills/ctf-web",
-  "files": 25,
-  "source_url": "https://github.com/ljagiello/ctf-skills/tree/dc851bc2769c118bc3445fc002ea0c7bc002d3e7/ctf-web",
   "commit": "dc851bc2769c118bc3445fc002ea0c7bc002d3e7",
   "license": "MIT",
   "stars": 3877,
@@ -48655,115 +47014,6 @@
   "signals": {
    "stars": 321910,
    "skill_mentions": 4,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "springboot-tdd",
-  "description": "Test-driven development for Spring Boot using JUnit 5, Mockito, MockMvc, Testcontainers, and JaCoCo. Use when adding features, fixing bugs, or refactoring.",
-  "category": "testing-qa",
-  "tags": [
-   "api-backend",
-   "documentation",
-   "debugging"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "docs/ja-JP/skills/springboot-tdd/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/docs/ja-JP/skills/springboot-tdd",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/docs/ja-JP/skills/springboot-tdd",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 4,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "tdd-workflow",
-  "description": "Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. Use when writing a new feature, fixing a bug, refactoring, or when told to write failing tests first.",
-  "category": "testing-qa",
-  "tags": [
-   "refactoring-quality",
-   "debugging",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "pi/core/skills/tdd-workflow/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/pi/core/skills/tdd-workflow",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/pi/core/skills/tdd-workflow",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 8,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "verification-loop",
-  "description": "A comprehensive verification system for Claude Code sessions. Use when verifying a Claude Code session's work before claiming it is complete.",
-  "category": "testing-qa",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": ".agents/skills/verification-loop/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/.agents/skills/verification-loop",
-  "files": 2,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/.agents/skills/verification-loop",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 8,
-   "repo_mentions": 212,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "verification-loop",
-  "description": "A comprehensive verification system for Claude Code sessions.",
-  "category": "testing-qa",
-  "tags": [
-   "agent-tooling",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 11.36,
-  "repo": "affaan-m/ECC",
-  "path": "docs/ja-JP/skills/verification-loop/SKILL.md",
-  "vendored_path": "vendor/affaan-m/ECC/docs/ja-JP/skills/verification-loop",
-  "files": 1,
-  "source_url": "https://github.com/affaan-m/ECC/tree/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/docs/ja-JP/skills/verification-loop",
-  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
-  "license": "MIT",
-  "stars": 321910,
-  "pushed_at": "2026-12-10T04:25:46Z",
-  "signals": {
-   "stars": 321910,
-   "skill_mentions": 8,
    "repo_mentions": 212,
    "awesome_lists": 1,
    "official": false
@@ -51462,34 +49712,6 @@
   }
  },
  {
-  "name": "aidd-dev:02:assert",
-  "description": "Assert features work as intended — general assertions, architecture conformance, and frontend UI validation.",
-  "category": "testing-qa",
-  "tags": [
-   "frontend-ui",
-   "languages-frameworks",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.88,
-  "repo": "ai-driven-dev/framework",
-  "path": "cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/02-assert/SKILL.md",
-  "vendored_path": "vendor/ai-driven-dev/framework/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/02-assert",
-  "files": 5,
-  "source_url": "https://github.com/ai-driven-dev/framework/tree/5bf007dab3eba780be20ff72f477c26607398f53/cli/tests/fixtures/framework-real/plugins/aidd-dev/skills/02-assert",
-  "commit": "5bf007dab3eba780be20ff72f477c26607398f53",
-  "license": "MIT",
-  "stars": 607,
-  "pushed_at": "2026-12-12T22:12:42Z",
-  "signals": {
-   "stars": 607,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "03-assert",
   "description": "Assert the work against the project's coding assertions into a pass or fail report. Use to verify an implementation. Not for fixing code, reviewing a diff, or writing tests.",
   "category": "testing-qa",
@@ -51647,6 +49869,33 @@
    "skill_mentions": 0,
    "repo_mentions": 0,
    "awesome_lists": 1,
+   "official": false
+  }
+ },
+ {
+  "name": "melonjs-testing",
+  "description": "Use this skill to check that a melonJS game actually works before saying it does: running it in a headless browser, reading the console the engine writes, finding out which renderer the run got, driving the keyboard and the pointer, reading the game's state from outside, and taking a screenshot. Covers what a clean run looks like, the console lines that are noise, and why a game that passes on a software renderer has not been checked on a GPU. Triggers on: test the game, check it works, verify, does it run, headless, Playwright, Puppeteer, screenshot, console errors, end-to-end test, e2e, smoke test, automated test, CI, debug, nothing happens, blank screen, black screen, it does not work.",
+  "category": "testing-qa",
+  "tags": [
+   "debugging",
+   "ci-cd-devops"
+  ],
+  "quality": 3,
+  "score": 3.82,
+  "repo": "melonjs/melonJS",
+  "path": "packages/melonjs/skills/melonjs-testing/SKILL.md",
+  "vendored_path": "vendor/melonjs/melonJS/packages/melonjs/skills/melonjs-testing",
+  "files": 1,
+  "source_url": "https://github.com/melonjs/melonJS/tree/68d4100b101b01b1546eb8463bf1fd1929463a3f/packages/melonjs/skills/melonjs-testing",
+  "commit": "68d4100b101b01b1546eb8463bf1fd1929463a3f",
+  "license": "MIT",
+  "stars": 6556,
+  "pushed_at": "2026-12-12T13:56:14Z",
+  "signals": {
+   "stars": 6556,
+   "skill_mentions": 0,
+   "repo_mentions": 0,
+   "awesome_lists": 0,
    "official": false
   }
  },

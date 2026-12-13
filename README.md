@@ -1,8 +1,8 @@
 # Dev Skills Collection
 
-**4,305 software-development agent skills**, sorted into 20 categories:
+**4,240 software-development agent skills**, sorted into 20 categories:
 
-- **1,944 vendored skills** from 240 public GitHub repos, in `vendor/`. Each is pinned to a commit, keeps its source repo's LICENSE, and was selected from a ranked pool and reviewed by a model.
+- **1,879 vendored skills** from 239 public GitHub repos, in `vendor/`. Each is pinned to a commit, keeps its source repo's LICENSE, and was selected from a ranked pool and reviewed by a model.
 - **2,361 link-only entries** from skill marketplaces, X, LinkedIn, blogs, and awesome lists. These skills either aren't hosted on GitHub or weren't vendored.
 - **45,528 unique skills discovered** across every crawled repo, listed in `index-all.json` (links only, unreviewed).
 
@@ -20,27 +20,27 @@
 
 | Category | Vendored | Link-only |
 |---|---|---|
-| [Code Review & Pull Requests](categories/code-review-prs.md) | 109 | 125 |
-| [Git & Version Control](categories/git-version-control.md) | 43 | 105 |
-| [Testing & QA](categories/testing-qa.md) | 124 | 297 |
-| [Debugging & Troubleshooting](categories/debugging.md) | 48 | 80 |
-| [Refactoring & Code Quality](categories/refactoring-quality.md) | 58 | 62 |
-| [Architecture & System Design](categories/architecture-design.md) | 52 | 35 |
-| [Planning, Specs & Project Management](categories/planning-specs.md) | 95 | 83 |
-| [CI/CD & DevOps](categories/ci-cd-devops.md) | 71 | 65 |
+| [Code Review & Pull Requests](categories/code-review-prs.md) | 100 | 125 |
+| [Git & Version Control](categories/git-version-control.md) | 40 | 105 |
+| [Testing & QA](categories/testing-qa.md) | 120 | 297 |
+| [Debugging & Troubleshooting](categories/debugging.md) | 46 | 80 |
+| [Refactoring & Code Quality](categories/refactoring-quality.md) | 55 | 62 |
+| [Architecture & System Design](categories/architecture-design.md) | 50 | 35 |
+| [Planning, Specs & Project Management](categories/planning-specs.md) | 89 | 83 |
+| [CI/CD & DevOps](categories/ci-cd-devops.md) | 70 | 65 |
 | [Cloud & Infrastructure](categories/cloud-infra.md) | 104 | 231 |
-| [Security](categories/security.md) | 198 | 103 |
-| [Documentation & Technical Writing](categories/documentation.md) | 69 | 129 |
-| [Data, Databases & Analytics](categories/data-databases.md) | 128 | 189 |
-| [APIs & Backend](categories/api-backend.md) | 48 | 137 |
-| [Frontend & UI](categories/frontend-ui.md) | 155 | 241 |
-| [Mobile Development](categories/mobile.md) | 74 | 100 |
-| [Performance & Optimization](categories/performance.md) | 49 | 39 |
-| [AI, ML & LLM Engineering](categories/ai-ml-llm.md) | 135 | 119 |
-| [Agent Tooling, MCP & Skills](categories/agent-tooling.md) | 261 | 138 |
-| [Language & Framework Expertise](categories/languages-frameworks.md) | 84 | 28 |
-| [Coding & Implementation](categories/coding-implementation.md) | 39 | 55 |
-| **Total** | **1,944** | **2,361** |
+| [Security](categories/security.md) | 186 | 103 |
+| [Documentation & Technical Writing](categories/documentation.md) | 66 | 129 |
+| [Data, Databases & Analytics](categories/data-databases.md) | 124 | 189 |
+| [APIs & Backend](categories/api-backend.md) | 47 | 137 |
+| [Frontend & UI](categories/frontend-ui.md) | 153 | 241 |
+| [Mobile Development](categories/mobile.md) | 73 | 100 |
+| [Performance & Optimization](categories/performance.md) | 48 | 39 |
+| [AI, ML & LLM Engineering](categories/ai-ml-llm.md) | 134 | 119 |
+| [Agent Tooling, MCP & Skills](categories/agent-tooling.md) | 253 | 138 |
+| [Language & Framework Expertise](categories/languages-frameworks.md) | 83 | 28 |
+| [Coding & Implementation](categories/coding-implementation.md) | 38 | 55 |
+| **Total** | **1,879** | **2,361** |
 
 ## How "best" was decided
 
@@ -55,8 +55,8 @@
 ## Caveats
 
 - **Third-party, untrusted content.** Read a skill, including any scripts it ships, before installing it. Binaries, secrets-like files, and files over 500 KB were not vendored, so a few skills may miss assets.
-- **Licenses**: MIT (1360), Apache-2.0 (471), GPL-3.0 (31), CC-BY-SA-4.0 (30), AGPL-3.0 (25), MPL-2.0 (18), none (6), CC-BY-4.0 (2). Each repo's LICENSE sits at `vendor/<owner>/<repo>/`. The `anthropics/skills` document skills are source-available, not open source.
-- Categories come from a model plus keyword rules. Expect a few misfiles.
+- **Licenses**: MIT (1307), Apache-2.0 (459), GPL-3.0 (31), CC-BY-SA-4.0 (30), AGPL-3.0 (25), MPL-2.0 (18), none (6), CC-BY-4.0 (2). Each repo's LICENSE sits at `vendor/<owner>/<repo>/`, except `anthropics/skills`, which ships a LICENSE.txt inside each skill folder. Its document skills are source-available, not open source.
+- Categories come from a model plus keyword rules. In an adversarial audit of a random 100 vendored entries, 3 failed (2 non-dev, 1 misfiled); the 95% interval is 1–8.5%. Test-fixture copies, per-harness duplicates, and SOC/forensics content were removed after that audit.
 - Stars and mentions are popularity signals, not proof of quality.
 
 Link-only sources: github.com (865), skillsmp.com (595), claude-plugins.dev (370), skills.sh (338), x.com (78), aitmpl.com (44), claudemarketplaces.com (40), vercel.com (12), linkedin.com (10), snyk.io (3), tessl.io (2), firecrawl.dev (2), taskade.com (1), raw.githubusercontent.com (1)

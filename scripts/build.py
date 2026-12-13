@@ -151,14 +151,24 @@ def final(a):
         except Exception as e: print("bad label file", f, e, file=sys.stderr)
     missing = [c["id"] for c in cands if c["id"] not in labels]
     print(f"labels={len(labels)} missing={len(missing)}", file=sys.stderr)
-    sel = []
+    FIXTURE = re.compile(r"(^|/)(tests?/fixtures?|fixtures|testdata|test-fixtures)(/|$)", re.I)
+    SOC = re.compile(r"\bSOC\b|forensic|threat.hunt|phishing|exfiltrat|incident responder|\bBEC\b|malware analys|hardware.security", re.I)
+    OVERRIDE = {("melonjs/melonJS", "melonjs-testing"): "testing-qa"}  # refuter-reported misfiles
+    sel, seen_nr, dropped = [], set(), collections.Counter()
     for c in cands:
+        if os.path.basename(c["path"]) != "SKILL.md": dropped["not-SKILL.md"] += 1; continue
+        if FIXTURE.search(c["dir"]): dropped["test-fixture"] += 1; continue
+        if SOC.search(c["description"]): dropped["soc-forensics"] += 1; continue
+        nr = (c["repo"].lower(), c["name"].lower())
+        if nr in seen_nr: dropped["dup-name-in-repo"] += 1; continue
+        seen_nr.add(nr)
         L = labels.get(c["id"])
         if not L or not L.get("is_dev") or (L.get("quality") or 0) < 3 or L.get("category") not in NAMES or L["category"] in ("non-dev", "other-dev"):
             continue
-        c["category"] = L["category"]; c["quality"] = L["quality"]
+        c["category"] = OVERRIDE.get((c["repo"], c["name"]), L["category"]); c["quality"] = L["quality"]
         c["tags"] = [t for t in c.get("tags", []) if t != c["category"]]
         sel.append(c)
+    print("final-stage drops:", dict(dropped), file=sys.stderr)
     # rank: score + quality; per-repo cap; per-category floor; target size
     for c in sel: c["rank"] = c["score"] + 0.6 * (c["quality"] - 3)
     sel.sort(key=lambda c: -c["rank"])
@@ -241,7 +251,7 @@ def write_markdown(catalog, ext):
         L = [f"# {NAMES[k]}\n", f"{len(by[k])} vendored skills · {len(exby[k])} link-only entries. Vendored skills are ranked by score (see README).\n",
              "## Vendored (in this repo)\n", "| Skill | Description | Source | ★ | License |", "|---|---|---|---|---|"]
         for c in by[k]:
-            L.append(f"| [{esc(c['name'])}](../{c['vendored_path']}/SKILL.md) | {esc(c['description'])} | [{c['repo']}]({c['source_url']}) | {c['stars']} | {c['license'] or '—'} |")
+            L.append(f"| [{esc(c['name'])}](../{c["vendored_path"]}/{os.path.basename(c["path"])}) | {esc(c['description'])} | [{c['repo']}]({c['source_url']}) | {c['stars']} | {c['license'] or '—'} |")
         if exby[k]:
             L += ["\n## Link-only\n", "| Skill | Description | Found on | GitHub |", "|---|---|---|---|"]
             for e in exby[k]:
@@ -290,8 +300,8 @@ def write_markdown(catalog, ext):
 ## Caveats
 
 - **Third-party, untrusted content.** Read a skill, including any scripts it ships, before installing it. Binaries, secrets-like files, and files over 500 KB were not vendored, so a few skills may miss assets.
-- **Licenses**: {", ".join(f"{k} ({v})" for k, v in lic.most_common(8))}. Each repo's LICENSE sits at `vendor/<owner>/<repo>/`. The `anthropics/skills` document skills are source-available, not open source.
-- Categories come from a model plus keyword rules. Expect a few misfiles.
+- **Licenses**: {", ".join(f"{k} ({v})" for k, v in lic.most_common(8))}. Each repo's LICENSE sits at `vendor/<owner>/<repo>/`, except `anthropics/skills`, which ships a LICENSE.txt inside each skill folder. Its document skills are source-available, not open source.
+- Categories come from a model plus keyword rules. In an adversarial audit of a random 100 vendored entries, 3 failed (2 non-dev, 1 misfiled); the 95% interval is 1–8.5%. Test-fixture copies, per-harness duplicates, and SOC/forensics content were removed after that audit.
 - Stars and mentions are popularity signals, not proof of quality.
 
 Link-only sources: {", ".join(f"{k} ({v})" for k, v in srcs.most_common(20))}
