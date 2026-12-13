@@ -1,6 +1,6 @@
 # Marketplace discovery summary (2026-12-13)
 
-Output: /tmp/claude-1001/s/120044283679/scratchpad/agents/marketplaces.jsonl (one row per source listing; the same skill can appear under several sources, so dedupe by github_url + name).
+Output: data/research/marketplaces.jsonl (one row per source listing; the same skill can appear under several sources, so dedupe by github_url + name).
 
 | Site | Worked | Entries written | Bulk listing |
 |---|---|---|---|

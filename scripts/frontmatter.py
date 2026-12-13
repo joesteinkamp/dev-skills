@@ -18,6 +18,13 @@ def parse(text):
             else:
                 out[k] = (" " if v.startswith(">") or v == "" else "\n").join(b for b in buf).strip()
             continue
+        i += 1
+        # plain or quoted scalar continued on following indented lines (YAML line folding)
+        q = v[0] if v[:1] in ("'", '"') else ""
+        if not (q and len(v) >= 2 and v.endswith(q)):
+            while i < len(lines) and lines[i].startswith((" ", "\t")) and lines[i].strip() and not re.match(r"^\s*- ", lines[i]):
+                v += " " + lines[i].strip(); i += 1
+                if q and v.endswith(q): break
         if len(v) >= 2 and v[0] == v[-1] and v[0] in "'\"": v = v[1:-1]
-        out[k] = v; i += 1
+        out[k] = v
     return out

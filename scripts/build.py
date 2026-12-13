@@ -8,7 +8,7 @@
       reads D/candidates.json + D/labels/*.json (LLM review) -> vendor/, catalog.json, external.json,
       categories/*.md, README.md
 """
-import argparse, collections, glob, json, math, os, re, shutil, sys
+import argparse, collections, glob, json, math, os, re, shutil, stat, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from classify import classify, NAMES
 
@@ -22,6 +22,9 @@ OFFICIAL = {"anthropics", "vercel-labs", "vercel", "google", "microsoft", "opena
             "auth0", "googlecloudplatform", "googleapis", "posit-dev", "figma", "docker", "elastic", "grafana",
             "snyk", "semgrep", "prisma", "temporalio", "dagger", "pulumi", "shopify", "twilio", "planetscale",
             "langchain-ai", "addyosmani", "mattpocock", "obra", "jetbrains", "remotion-dev", "better-auth"}
+FIXTURE = re.compile(r"(^|/)(tests?/fixtures?|fixtures|testdata|test-fixtures)(/|$)", re.I)
+# security-operations content (SOC, forensics, intrusion hunting) is not software development
+SOC = re.compile(r"\bSOC\b|forensic|threat.hunt|phishing|exfiltrat|incident responder|\bBEC\b|malware analys|hardware.security|\bSIEM\b|intrusion|endpoint monitoring|suspicious sign-?in", re.I)
 GENERATED = re.compile(r"via (rube|composio) mcp|rube mcp \(composio\)", re.I)
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".tiff", ".psd", ".ttf", ".otf", ".woff",
               ".woff2", ".eot", ".zip", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".rar", ".jar", ".mp3", ".mp4",
@@ -125,8 +128,14 @@ def select(a):
 
 
 # ---------------------------------------------------------------- final
+VENDOR = os.path.realpath(os.path.join(ROOT, "vendor"))
+def inside_vendor(path):
+    return os.path.realpath(path).startswith(VENDOR + os.sep)
+
+
 def copy_dir(src, dst, root_only=False):
     total = files = 0
+    if not inside_vendor(dst): raise ValueError(f"refusing to write outside vendor/: {dst}")
     for base, dirs, fs in os.walk(src):
         if root_only: dirs[:] = []
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not os.path.islink(os.path.join(base, d))]
@@ -151,20 +160,19 @@ def final(a):
         except Exception as e: print("bad label file", f, e, file=sys.stderr)
     missing = [c["id"] for c in cands if c["id"] not in labels]
     print(f"labels={len(labels)} missing={len(missing)}", file=sys.stderr)
-    FIXTURE = re.compile(r"(^|/)(tests?/fixtures?|fixtures|testdata|test-fixtures)(/|$)", re.I)
-    SOC = re.compile(r"\bSOC\b|forensic|threat.hunt|phishing|exfiltrat|incident responder|\bBEC\b|malware analys|hardware.security", re.I)
     OVERRIDE = {("melonjs/melonJS", "melonjs-testing"): "testing-qa"}  # refuter-reported misfiles
     sel, seen_nr, dropped = [], set(), collections.Counter()
     for c in cands:
         if os.path.basename(c["path"]) != "SKILL.md": dropped["not-SKILL.md"] += 1; continue
+        if not c["dir"]: dropped["repo-root-skill"] += 1; continue  # relative refs would break once relocated
         if FIXTURE.search(c["dir"]): dropped["test-fixture"] += 1; continue
         if SOC.search(c["description"]): dropped["soc-forensics"] += 1; continue
-        nr = (c["repo"].lower(), c["name"].lower())
-        if nr in seen_nr: dropped["dup-name-in-repo"] += 1; continue
-        seen_nr.add(nr)
         L = labels.get(c["id"])
         if not L or not L.get("is_dev") or (L.get("quality") or 0) < 3 or L.get("category") not in NAMES or L["category"] in ("non-dev", "other-dev"):
             continue
+        nr = (c["repo"].lower(), c["name"].lower())
+        if nr in seen_nr: dropped["dup-name-in-repo"] += 1; continue
+        seen_nr.add(nr)
         c["category"] = OVERRIDE.get((c["repo"], c["name"]), L["category"]); c["quality"] = L["quality"]
         c["tags"] = [t for t in c.get("tags", []) if t != c["category"]]
         sel.append(c)
@@ -204,9 +212,11 @@ def final(a):
         nfiles = copy_dir(src, os.path.join(ROOT, vpath), root_only=(c["dir"] == ""))
         repo_root = os.path.join(a.clones, c["repo"].replace("/", "__"))
         for f in os.listdir(repo_root):
-            if f.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE")) and os.path.isfile(os.path.join(repo_root, f)):
+            lp = os.path.join(repo_root, f)
+            # lstat, not isfile: a symlinked LICENSE could point at any local file
+            if f.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE")) and stat.S_ISREG(os.lstat(lp).st_mode):
                 d = os.path.join(ROOT, "vendor", o, r, f)
-                if not os.path.exists(d): shutil.copyfile(os.path.join(repo_root, f), d)
+                if inside_vendor(d) and not os.path.exists(d): shutil.copyfile(lp, d)
         catalog.append({"name": c["name"], "description": c["description"], "category": c["category"], "tags": c["tags"],
                         "quality": c["quality"], "score": round(c["rank"], 2), "repo": c["repo"], "path": c["path"],
                         "vendored_path": vpath, "files": nfiles,
@@ -214,30 +224,76 @@ def final(a):
                         "commit": c["sha"], "license": c["license"], "stars": c["stars"], "pushed_at": c["pushed_at"],
                         "signals": c["signals"]})
     catalog.sort(key=lambda x: (x["category"], -x["score"]))
-    # external link-only: entries whose GitHub repo was not vendored, or no GitHub repo at all
-    vend = {c["repo"].lower() for c in catalog}
-    ext, seen = [], set()
-    for e in load_jsonl(a.external):
-        url = (e.get("url") or "").rstrip("/"); r = norm_repo(e.get("github_url"))
-        if not e.get("name") or not url: continue
-        if r and r in vend and not e.get("_keep"): continue
-        key = (re.sub(r"[^a-z0-9]", "", e["name"].lower()), r or url.lower())
-        if key in seen: continue
-        seen.add(key)
-        cat, tags = classify(e.get("name", ""), e.get("description") or "")
-        if cat == "non-dev" and not e.get("_keep"): continue
-        if cat == "non-dev": cat = "agent-tooling"
-        ext.append({"name": e["name"], "description": e.get("description"), "url": url, "github_url": e.get("github_url"),
-                    "author": e.get("author"), "source": e.get("source"), "stars": e.get("stars"), "category": cat, "tags": tags,
-                    "status": "no-github-repo" if not r else ("mentioned-repo-vendored" if r in vend else "github-not-vendored")})
-    ext.sort(key=lambda e: (e["category"], e["source"] or "", e["name"].lower()))
+    ext = build_external(catalog, a.external)
     json.dump(catalog, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1, ensure_ascii=False)
     json.dump(ext, open(os.path.join(ROOT, "external.json"), "w"), indent=1, ensure_ascii=False)
     write_markdown(catalog, ext)
+    report(catalog, ext)
+
+
+def report(catalog, ext):
+    vend = {c["repo"].lower() for c in catalog}
     per = collections.Counter(c["category"] for c in catalog); pere = collections.Counter(e["category"] for e in ext)
     print(json.dumps({"vendored": len(catalog), "external_link_only": len(ext), "total": len(catalog) + len(ext),
                       "vendored_repos": len(vend), "per_category_vendored": per, "per_category_external": pere,
                       "external_sources": collections.Counter(e["source"] for e in ext).most_common(15)}, indent=1))
+
+
+def skey(name): return re.sub(r"[^a-z0-9]", "", (name or "").lower().split(":")[-1])
+def dkey(desc): return re.sub(r"\s+", " ", (desc or "").lower()).strip()[:160]
+
+
+def build_external(catalog, external_path):
+    """Link-only entries: every discovered skill that is not itself vendored (matched per skill, not per repo),
+    deduped by URL, by (name, repo), and by (name, description) so mirrored repos collapse."""
+    vend_skill = {(c["repo"].lower(), skey(c["name"])) for c in catalog}
+    vend_nd = {(skey(c["name"]), dkey(c["description"])) for c in catalog}
+    vend_repo = {c["repo"].lower() for c in catalog}
+    ext, seen_k, seen_nd = [], set(), set()
+    for e in load_jsonl(external_path):
+        url = (e.get("url") or "").rstrip("/"); r = norm_repo(e.get("github_url"))
+        if not e.get("name") or not re.match(r"^https?://", url): continue
+        n, d = skey(e["name"]), dkey(e.get("description"))
+        if r and (r, n) in vend_skill and not e.get("_keep"): continue
+        if d and (n, d) in vend_nd: continue
+        k = (n, r or url.lower())
+        if k in seen_k or (d and (n, d) in seen_nd): continue
+        seen_k.add(k)
+        if d: seen_nd.add((n, d))
+        cat, tags = classify(e.get("name", ""), e.get("description") or "")
+        if cat == "non-dev" and not e.get("_keep"): continue
+        if cat == "non-dev": cat = "agent-tooling"
+        gh = e.get("github_url") if re.match(r"^https?://", e.get("github_url") or "") else None
+        ext.append({"name": e["name"], "description": e.get("description"), "url": url, "github_url": gh,
+                    "author": e.get("author"), "source": e.get("source"), "stars": e.get("stars") if isinstance(e.get("stars"), int) else None,
+                    "category": cat, "tags": tags,
+                    "status": "no-github-repo" if not r else ("repo-partly-vendored" if r in vend_repo else "github-not-vendored")})
+    ext.sort(key=lambda e: (e["category"], e["source"] or "", e["name"].lower()))
+    return ext
+
+
+def rerender(a):
+    """Rebuild outputs from the already-vendored tree (no clones needed): re-parse each vendored SKILL.md,
+    drop entries that no longer qualify, rebuild external.json, markdown, README."""
+    from frontmatter import parse
+    catalog = json.load(open(os.path.join(ROOT, "catalog.json"))); kept, dropped = [], collections.Counter()
+    for c in catalog:
+        if not c["path"].count("/") and os.path.basename(c["path"]) == c["path"]:
+            dropped["repo-root-skill"] += 1; shutil.rmtree(os.path.join(ROOT, c["vendored_path"]), ignore_errors=True); continue
+        fm = parse(open(os.path.join(ROOT, c["vendored_path"], "SKILL.md"), encoding="utf8", errors="replace").read())
+        if isinstance(fm.get("description"), str) and len(fm["description"]) > len(c["description"]):
+            c["description"] = fm["description"].strip()[:1500]; dropped["description-refreshed"] += 1
+        if SOC.search(c["description"]) or FIXTURE.search(c["vendored_path"]):
+            dropped["soc-or-fixture"] += 1; shutil.rmtree(os.path.join(ROOT, c["vendored_path"]), ignore_errors=True); continue
+        kept.append(c)
+    print("rerender:", dict(dropped), file=sys.stderr)
+    ext = build_external(kept, a.external)
+    json.dump(kept, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(ext, open(os.path.join(ROOT, "external.json"), "w"), indent=1, ensure_ascii=False)
+    write_markdown(kept, ext); report(kept, ext)
+
+
+def mdurl(u): return "<" + (u or "").replace(">", "%3E").replace(" ", "%20") + ">"
 
 
 def write_markdown(catalog, ext):
@@ -251,12 +307,12 @@ def write_markdown(catalog, ext):
         L = [f"# {NAMES[k]}\n", f"{len(by[k])} vendored skills · {len(exby[k])} link-only entries. Vendored skills are ranked by score (see README).\n",
              "## Vendored (in this repo)\n", "| Skill | Description | Source | ★ | License |", "|---|---|---|---|---|"]
         for c in by[k]:
-            L.append(f"| [{esc(c['name'])}](../{c["vendored_path"]}/{os.path.basename(c["path"])}) | {esc(c['description'])} | [{c['repo']}]({c['source_url']}) | {c['stars']} | {c['license'] or '—'} |")
+            L.append(f"| [{esc(c['name'])}]({mdurl("../" + c["vendored_path"] + "/" + os.path.basename(c["path"]))}) | {esc(c['description'])} | [{c['repo']}]({mdurl(c['source_url'])}) | {c['stars']} | {c['license'] or '—'} |")
         if exby[k]:
             L += ["\n## Link-only\n", "| Skill | Description | Found on | GitHub |", "|---|---|---|---|"]
             for e in exby[k]:
-                gh = f"[repo]({e['github_url']})" if e.get("github_url") else "—"
-                L.append(f"| [{esc(e['name'])}]({e['url']}) | {esc(e.get('description'))} | {e.get('source') or ''} | {gh} |")
+                gh = f"[repo]({mdurl(e['github_url'])})" if e.get("github_url") else "—"
+                L.append(f"| [{esc(e['name'])}]({mdurl(e['url'])}) | {esc(e.get('description'))} | {e.get('source') or ''} | {gh} |")
         open(os.path.join(cd, f"{k}.md"), "w").write("\n".join(L) + "\n")
     rows = "\n".join(f"| [{NAMES[k]}](categories/{k}.md) | {len(by[k])} | {len(exby[k])} |" for k in order if by[k] or exby[k])
     srcs = collections.Counter(e.get("source") or "?" for e in ext)
@@ -291,16 +347,16 @@ def write_markdown(catalog, ext):
 
 1. **Discovery.** GitHub repo search across skill-related topics and keywords, every repo linked from 14 major awesome lists, and crawls of skill marketplaces (skills.sh, claude-plugins.dev, skillsmp.com, claudemarketplaces.com, aitmpl.com), X, LinkedIn, and blogs.
 2. **Scan and collect.** Every `SKILL.md` in each candidate repo. A skill is kept only if its frontmatter has `name` and a real `description`. Forks and archived repos are dropped.
-3. **Dedupe.** By content hash and by name + description. Mega-aggregators lose ties to the original author's repo.
-4. **Gates.** Development-only, open license (OSI or CC; `anthropics/*` source-available skills excepted), English description, no template-generated SaaS wrappers.
+3. **Dedupe.** By content hash and by name + description. On a tie, a non-aggregator repo wins over a mega-aggregator, then the repo with more stars.
+4. **Gates.** Development-only, open license (an SPDX allowlist of OSI and CC licenses, plus WTFPL; `anthropics/*` source-available skills excepted), English description, no template-generated SaaS wrappers.
 5. **Score.** log₁₀(repo stars) + marketplace/social mentions of that exact skill + awesome-list presence + official-vendor bonus − aggregator penalty.
 6. **Model review.** Each pooled candidate got a dev / not-dev verdict, a category, and a 1–5 quality score. Skills scored under 3 or judged not-dev were dropped.
 7. **Balance.** At most 30 skills per repo and a minimum per category, so code review, architecture, and git aren't crowded out.
 
 ## Caveats
 
-- **Third-party, untrusted content.** Read a skill, including any scripts it ships, before installing it. Binaries, secrets-like files, and files over 500 KB were not vendored, so a few skills may miss assets.
-- **Licenses**: {", ".join(f"{k} ({v})" for k, v in lic.most_common(8))}. Each repo's LICENSE sits at `vendor/<owner>/<repo>/`, except `anthropics/skills`, which ships a LICENSE.txt inside each skill folder. Its document skills are source-available, not open source.
+- **Third-party, untrusted content.** Read a skill, including any scripts it ships, before installing it. Binaries, secrets-like files, files over 500 KB, and anything past 3 MB per skill folder were not vendored, so a few skills may miss assets. Skills whose SKILL.md sits at a repo root were left out (link-only), because relocating them breaks their relative references. A few vendored skills are nested inside another vendored skill's folder.
+- **Licenses**: {", ".join(f"{k} ({v})" for k, v in lic.most_common())}. Each repo's LICENSE sits at `vendor/<owner>/<repo>/`, except `anthropics/skills`, which ships a LICENSE.txt inside each skill folder. Its document skills are source-available, not open source.
 - Categories come from a model plus keyword rules. In an adversarial audit of a random 100 vendored entries, 3 failed (2 non-dev, 1 misfiled); the 95% interval is 1–8.5%. Test-fixture copies, per-harness duplicates, and SOC/forensics content were removed after that audit.
 - Stars and mentions are popularity signals, not proof of quality.
 
@@ -315,5 +371,6 @@ if __name__ == "__main__":
     s.add_argument("--pool", type=int, default=3600); s.add_argument("--pool-repo-cap", type=int, default=40); s.add_argument("--pool-floor", type=int, default=90)
     f = sp.add_parser("final"); f.add_argument("--dir", required=True); f.add_argument("--clones", required=True); f.add_argument("--external", default="")
     f.add_argument("--target", type=int, default=2500); f.add_argument("--per-repo-cap", type=int, default=30); f.add_argument("--floor", type=int, default=60)
+    r = sp.add_parser("rerender"); r.add_argument("--external", default="")
     a = ap.parse_args()
-    select(a) if a.cmd == "select" else final(a)
+    {"select": select, "final": final, "rerender": rerender}[a.cmd](a)

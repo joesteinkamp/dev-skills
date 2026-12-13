@@ -32,3 +32,16 @@ Goal: 1,000+ of the best software-development agent skills. Vendor those in publ
 - Select → 3,600-candidate pool → model review by 6 sonnet reviewers → final build: 1,879 vendored skills from 239 repos, plus 2,361 link-only entries, in 20 categories.
 - Refuter audit, random 100 vendored entries: 3 clear failures (95% CI 1–8.5%). The fixes it led to: test-fixture copies, per-harness duplicates, SOC/forensics content, and non-`SKILL.md` folders are now dropped; melonjs-testing moved to testing-qa; README license note corrected.
 - Known residue: 857 link-only URLs point at awesome-list pages rather than skill pages. 63 entries have no extracted description.
+
+## Pre-PR review fixes (2026-12-13)
+- build.py:
+  - won't follow a symlinked LICENSE/NOTICE
+  - writes are confined to vendor/
+  - duplicate check runs after the label check
+  - root-level skills are excluded, since their relative refs break once relocated
+  - link-only entries are matched per skill, not per repo, and deduped by name+description and against the catalog
+  - markdown link targets are escaped
+  - new `rerender` subcommand rebuilds outputs from vendor/ without clones
+- frontmatter.py folds multi-line plain and quoted scalars.
+- gen_html.py: scheme allowlist on hrefs, escaped stars, `<` escaped in the embedded JSON.
+- Result: 1,857 vendored (228 repos) plus 3,822 link-only = 5,679.

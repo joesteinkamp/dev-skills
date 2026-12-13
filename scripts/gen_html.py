@@ -9,7 +9,7 @@ rows = [{"n": c["name"], "d": c["description"][:300], "c": c["category"], "k": "
 rows += [{"n": e["name"], "d": (e.get("description") or "")[:300], "c": e["category"], "k": "x", "u": e["url"],
           "s": e.get("github_url") or "", "r": e.get("source") or "", "st": e.get("stars"), "l": "", "q": None} for e in ext]
 names = {k: v for k, v in NAMES.items() if k not in ("non-dev", "other-dev")}
-data = json.dumps({"rows": rows, "names": names}, ensure_ascii=False).replace("</", "<\\/")
+data = json.dumps({"rows": rows, "names": names}, ensure_ascii=False).replace("<", "\\u003c")
 page = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dev Skills Collection</title><style>
 :root{color-scheme:light dark;--bg:#fbfbfa;--fg:#1b1b1a;--mut:#5f5e5a;--line:#e3e2de;--acc:#2f5bd3;--chip:#efeee9}
@@ -33,15 +33,15 @@ article{padding:12px 0;border-bottom:1px solid var(--line)}article h2{font-size:
 <main><div class="cats" id="cats" role="group" aria-label="Category filter"></div><div id="list"></div></main>
 <script id="data" type="application/json">__DATA__</script><script>
 const D=JSON.parse(document.getElementById('data').textContent),R=D.rows,N=D.names;let cat='';
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('sum').textContent=`${R.filter(r=>r.k=='v').length.toLocaleString()} vendored skills · ${R.filter(r=>r.k=='x').length.toLocaleString()} link-only entries · ${Object.keys(N).length} categories`;
+const safe=u=>/^(https?:\\/\\/|vendor\\/)/i.test(String(u||''))?u:'#';const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('sum').textContent=`${R.filter(r=>r.k=='v').length.toLocaleString()} vendored skills · ${R.filter(r=>r.k=='x').length.toLocaleString()} link-only entries · ${new Set(R.map(r=>r.c)).size} categories`;
 const cats=document.getElementById('cats');const counts={};R.forEach(r=>counts[r.c]=(counts[r.c]||0)+1);
 const mk=(k,l)=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',k===cat);b.onclick=()=>{cat=k;[...cats.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');draw()};cats.appendChild(b)};
 mk('','All');Object.entries(N).filter(([k])=>counts[k]).forEach(([k,v])=>mk(k,`${v} (${counts[k]})`));
 function draw(){const q=document.getElementById('q').value.toLowerCase().trim(),kd=document.getElementById('kind').value;
 const f=R.filter(r=>(!cat||r.c==cat)&&(!kd||r.k==kd)&&(!q||(r.n+' '+r.d+' '+r.r).toLowerCase().includes(q)));
 document.getElementById('cnt').textContent=`${f.length.toLocaleString()} shown`;
-document.getElementById('list').innerHTML=f.slice(0,400).map(r=>`<article><h2><a href="${esc(r.u)}">${esc(r.n)}</a></h2><div class="meta"><span class="tag">${r.k=='v'?'vendored':'link-only'}</span><span>${esc(N[r.c]||r.c)}</span><span>${esc(r.r)}</span>${r.st?`<span>★ ${r.st.toLocaleString()}</span>`:''}${r.l?`<span>${esc(r.l)}</span>`:''}${r.s?`<a href="${esc(r.s)}">source</a>`:''}</div><p class="d">${esc(r.d)}</p></article>`).join('')+(f.length>400?`<p class="count">Showing first 400 — refine the search.</p>`:'');}
+document.getElementById('list').innerHTML=f.slice(0,400).map(r=>`<article><h2><a href="${esc(safe(r.u))}">${esc(r.n)}</a></h2><div class="meta"><span class="tag">${r.k=='v'?'vendored':'link-only'}</span><span>${esc(N[r.c]||r.c)}</span><span>${esc(r.r)}</span>${r.st?`<span>★ ${esc(Number(r.st).toLocaleString())}</span>`:''}${r.l?`<span>${esc(r.l)}</span>`:''}${r.s?`<a href="${esc(safe(r.s))}">source</a>`:''}</div><p class="d">${esc(r.d)}</p></article>`).join('')+(f.length>400?`<p class="count">Showing first 400 — refine the search.</p>`:'');}
 document.getElementById('q').oninput=draw;document.getElementById('kind').onchange=draw;draw();
 </script></body></html>"""
 open(os.path.join(ROOT, "index.html"), "w").write(page.replace("__DATA__", data))

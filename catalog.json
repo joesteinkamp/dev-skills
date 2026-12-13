@@ -1317,34 +1317,6 @@
   }
  },
  {
-  "name": "context-engineering-collection",
-  "description": "A comprehensive collection of Agent Skills for context engineering, harness engineering, multi-agent architectures, and production agent systems. Use when building, optimizing, evaluating, or debugging agent systems that require effective context management and reliable operating loops.",
-  "category": "agent-tooling",
-  "tags": [
-   "debugging",
-   "architecture-design",
-   "performance"
-  ],
-  "quality": 4,
-  "score": 7.02,
-  "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/muratcankoylan/Agent-Skills-for-Context-Engineering/_root",
-  "files": 10,
-  "source_url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
-  "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
-  "license": "MIT",
-  "stars": 18517,
-  "pushed_at": "2026-11-27T00:05:25Z",
-  "signals": {
-   "stars": 18517,
-   "skill_mentions": 0,
-   "repo_mentions": 23,
-   "awesome_lists": 3,
-   "official": false
-  }
- },
- {
   "name": "context-optimization",
   "description": "This skill should be used for improving context efficiency: context budgeting, observation masking, prefix or KV-cache strategy, partitioning, token-cost reduction, retrieval scoping, and extending effective context capacity without lowering answer quality.",
   "category": "agent-tooling",
@@ -1656,33 +1628,6 @@
    "skill_mentions": 0,
    "repo_mentions": 23,
    "awesome_lists": 3,
-   "official": false
-  }
- },
- {
-  "name": "book-to-skill",
-  "description": "Converts books and documents into structured agent skills from local files (PDF, EPUB, DOCX, HTML, Markdown, TXT, RTF, MOBI/AZW) or remote MCP book search (`/book-to-skill search <query>`), extracting frameworks, mental models, principles, techniques, and anti-patterns. Use via GitHub Copilot CLI, Amp, Claude Code, Hermes Agent, OpenCode, or OpenClaw to study a document or apply an author's frameworks.",
-  "category": "agent-tooling",
-  "tags": [
-   "git-version-control",
-   "frontend-ui"
-  ],
-  "quality": 3,
-  "score": 6.41,
-  "repo": "virgiliojr94/book-to-skill",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/virgiliojr94/book-to-skill/_root",
-  "files": 19,
-  "source_url": "https://github.com/virgiliojr94/book-to-skill/tree/9b81bceb3ea9637e1aaadc600957753a462c0054",
-  "commit": "9b81bceb3ea9637e1aaadc600957753a462c0054",
-  "license": "MIT",
-  "stars": 40267,
-  "pushed_at": "2026-12-09T14:41:07Z",
-  "signals": {
-   "stars": 40267,
-   "skill_mentions": 1,
-   "repo_mentions": 1,
-   "awesome_lists": 0,
    "official": false
   }
  },
@@ -2344,34 +2289,6 @@
    "skill_mentions": 0,
    "repo_mentions": 4,
    "awesome_lists": 6,
-   "official": false
-  }
- },
- {
-  "name": "deja-vu",
-  "description": "Search and recall past AI coding sessions across 53 coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Qwen Code, Cline, Zed, and more) on this machine via the deja MCP server or CLI. Use before your first edit, plan, review, or audit, before debugging an error, when concrete file/error/flag names appear mid-task, and before saying something does not exist on this machine.",
-  "category": "agent-tooling",
-  "tags": [
-   "coding-implementation",
-   "debugging",
-   "planning-specs"
-  ],
-  "quality": 4,
-  "score": 5.66,
-  "repo": "vshulcz/deja-vu",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/vshulcz/deja-vu/_root",
-  "files": 32,
-  "source_url": "https://github.com/vshulcz/deja-vu/tree/7b372bd24c5e1897c1a6b9548eaba0d524dd4839",
-  "commit": "7b372bd24c5e1897c1a6b9548eaba0d524dd4839",
-  "license": "MIT",
-  "stars": 1819,
-  "pushed_at": "2026-12-13T00:25:31Z",
-  "signals": {
-   "stars": 1819,
-   "skill_mentions": 0,
-   "repo_mentions": 4,
-   "awesome_lists": 3,
    "official": false
   }
  },
@@ -5128,32 +5045,6 @@
   }
  },
  {
-  "name": "agmsg",
-  "description": "Cross-agent messaging via SQLite. Send messages between Claude Code, Codex, Gemini CLI, and other agents. No network, no dependencies beyond bash and sqlite3, and no daemon required (the optional agmsgd is a local resident service).",
-  "category": "agent-tooling",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 3.91,
-  "repo": "fujibee/agmsg",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/fujibee/agmsg/_root",
-  "files": 22,
-  "source_url": "https://github.com/fujibee/agmsg/tree/c3ba0e2e73a4d2ee1688c24d7bfd4b7450cdc647",
-  "commit": "c3ba0e2e73a4d2ee1688c24d7bfd4b7450cdc647",
-  "license": "MIT",
-  "stars": 1626,
-  "pushed_at": "2026-12-13T01:25:46Z",
-  "signals": {
-   "stars": 1626,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "04-skill-generate",
   "description": "Creates or updates a skill across the host AI tools, when the user wants to create a skill, or to refactor, rewrite or reformat an existing one.",
   "category": "agent-tooling",
@@ -5459,34 +5350,6 @@
    "stars": 1572,
    "skill_mentions": 0,
    "repo_mentions": 5,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "darwin-skill",
-  "description": "达尔文.skill (Darwin Skill 3.0): evolves and scores SKILL.md files. Use on: 优化skill, skill评分, skill打分, skill体检, 自动优化, 达尔文, darwin, optimize skill. Runs a skill against a bare-model baseline, blind-judges the real outputs, keeps only edits that measurably help and reverts the rest; 9-dim rubric, held-out tests, git rollback, human checkpoints.",
-  "category": "agent-tooling",
-  "tags": [
-   "testing-qa",
-   "api-backend",
-   "performance"
-  ],
-  "quality": 3,
-  "score": 3.86,
-  "repo": "alchaincyf/darwin-skill",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/alchaincyf/darwin-skill/_root",
-  "files": 7,
-  "source_url": "https://github.com/alchaincyf/darwin-skill/tree/92669bde044441ad025b7ea223ae5523b84642b9",
-  "commit": "92669bde044441ad025b7ea223ae5523b84642b9",
-  "license": "MIT",
-  "stars": 7276,
-  "pushed_at": "2026-12-11T09:08:38Z",
-  "signals": {
-   "stars": 7276,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
    "awesome_lists": 0,
    "official": false
   }
@@ -6275,34 +6138,6 @@
   }
  },
  {
-  "name": "yao-meta-skill",
-  "description": "Create, improve, or evaluate an existing skill from workflows, prompts, SOPs, scripts. Use for migration/release/package, routing, evals/tests, install/trust checks, 优化已有 skill, 补 trigger 评测. Exclude summary/translation/docs, brainstorming, one-off prompts, copy-only edits, outline-only requests.",
-  "category": "agent-tooling",
-  "tags": [
-   "planning-specs",
-   "ci-cd-devops",
-   "documentation"
-  ],
-  "quality": 3,
-  "score": 3.84,
-  "repo": "yaojingang/yao-meta-skill",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/yaojingang/yao-meta-skill/_root",
-  "files": 9,
-  "source_url": "https://github.com/yaojingang/yao-meta-skill/tree/49ce5f23269a1ca14009cc1baac0b3cc6d5787ea",
-  "commit": "49ce5f23269a1ca14009cc1baac0b3cc6d5787ea",
-  "license": "MIT",
-  "stars": 2740,
-  "pushed_at": "2026-11-09T13:15:28Z",
-  "signals": {
-   "stars": 2740,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "skill-creator",
   "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.",
   "category": "agent-tooling",
@@ -6554,34 +6389,6 @@
   "pushed_at": "2026-03-05T16:46:24Z",
   "signals": {
    "stars": 2766,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
-   "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "agents-best-practices",
-  "description": "Use this skill when designing, generating an MVP blueprint for, auditing, troubleshooting, refactoring, or explaining an agentic harness for any domain. Covers provider-neutral agent architecture for OpenAI, Anthropic, and OpenAI-compatible APIs: agent loops, tool design, record provenance, interactive presentation, user-memory lifecycles, environment-adaptive tools, speculative tool execution, late-bound capabilities, permissions, system prompts, planning, goals, always-on agents and durable runtime, adaptive agent teams, context compaction, memory, skills, MCP/external connectors, public-board communications, realtime voice agents, hardware agents and board deployment, self-refining recursive harnesses, programmable context, continual refinement, observability, evals, prompt caching, agent-legible environments, feedback loops, and safety.",
-  "category": "agent-tooling",
-  "tags": [
-   "ai-ml-llm",
-   "debugging",
-   "architecture-design"
-  ],
-  "quality": 3,
-  "score": 3.39,
-  "repo": "DenisSergeevitch/agents-best-practices",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/DenisSergeevitch/agents-best-practices/_root",
-  "files": 4,
-  "source_url": "https://github.com/DenisSergeevitch/agents-best-practices/tree/da245f8cbfc4c358e8c3cde61dbb703bd40292bc",
-  "commit": "da245f8cbfc4c358e8c3cde61dbb703bd40292bc",
-  "license": "MIT",
-  "stars": 2461,
-  "pushed_at": "2026-10-19T00:12:05Z",
-  "signals": {
-   "stars": 2461,
    "skill_mentions": 0,
    "repo_mentions": 0,
    "awesome_lists": 0,
@@ -10182,7 +9989,7 @@
  },
  {
   "name": "patterns",
-  "description": "Design patterns for the Langroid multi-agent LLM framework. Covers",
+  "description": "Design patterns for the Langroid multi-agent LLM framework. Covers agent configuration, tools, task control, and integrations.",
   "category": "ai-ml-llm",
   "tags": [
    "agent-tooling",
@@ -12262,33 +12069,6 @@
    "skill_mentions": 0,
    "repo_mentions": 5,
    "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "birdview",
-  "description": "Show evidence-linked architecture, constraints and change scope, or review architecture improvement opportunities. Use for Birdview/map requests or requests to optimize architecture, review module boundaries or 优化架构. Also activate before coding when the project explicitly configures Birdview auto mode. Ordinary coding does not activate Birdview without that opt-in.",
-  "category": "architecture-design",
-  "tags": [
-   "performance",
-   "coding-implementation"
-  ],
-  "quality": 3,
-  "score": 4.36,
-  "repo": "Qiuner/birdview",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/Qiuner/birdview/_root",
-  "files": 19,
-  "source_url": "https://github.com/Qiuner/birdview/tree/5dfc2d31b98a30491207a606f89ea790e80eec69",
-  "commit": "5dfc2d31b98a30491207a606f89ea790e80eec69",
-  "license": "MIT",
-  "stars": 715,
-  "pushed_at": "2026-11-30T12:29:14Z",
-  "signals": {
-   "stars": 715,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 3,
    "official": false
   }
  },
@@ -20089,7 +19869,7 @@
  },
  {
   "name": "ship-pr-dev",
-  "description": "\"Ship PR: credit-aware autonomous pull request readiness workflow.",
+  "description": "Ship PR: credit-aware autonomous pull request readiness workflow. Use when the user asks to ship work, prepare a branch for review, create or update a PR, make CI green, clean up a branch before PR, or produce a PR a human can confidently merge. This skill may edit code, run checks, commit, push, create/update a PR, and iterate on CI, but it keeps Git ownership in the coordinator, delegates bounded work to cheaper host-native workers, uses review-code-dev v2 (Alibaba OCR delegation) as the only independent read-only review gate, waits for all visible latest-SHA CI to be green, runs capture-learning-tools report-only, and never merges.",
   "category": "code-review-prs",
   "tags": [],
   "quality": 3,
@@ -29035,7 +28815,7 @@
  },
  {
   "name": "vercel-composition-patterns",
-  "description": "React composition patterns that scale. Use when refactoring components with",
+  "description": "React composition patterns that scale. Use when refactoring components with boolean prop proliferation, building flexible component libraries, or designing reusable APIs. Triggers on tasks involving compound components, render props, context providers, or component architecture. Includes React 19 API changes.",
   "category": "frontend-ui",
   "tags": [
    "refactoring-quality"
@@ -29583,34 +29363,6 @@
    "repo_mentions": 0,
    "awesome_lists": 1,
    "official": true
-  }
- },
- {
-  "name": "design-dna",
-  "description": "Extract, define, and apply design DNA across three dimensions: design system (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL, 3D, particles, shaders, scroll effects, etc.). Use this skill when: (1) a user wants to see the full 3-dimension design structure/schema, (2) a user provides images, screenshots, or URLs of reference designs and wants them analyzed into a structured JSON profile covering all three dimensions, (3) a user has a Design DNA JSON and content and wants a design generated from it, or (4) any combination of these phases. Triggers on \"design DNA\", \"extract design style\", \"analyze design\", \"design tokens from reference\", \"generate design from JSON\", \"design system from screenshot\", \"design profile\", \"style guide JSON\", \"visual effects analysis\", \"design with effects\", \"3d design analysis\".",
-  "category": "frontend-ui",
-  "tags": [
-   "performance",
-   "refactoring-quality",
-   "data-databases"
-  ],
-  "quality": 3,
-  "score": 5.15,
-  "repo": "zanwei/design-dna",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/zanwei/design-dna/_root",
-  "files": 9,
-  "source_url": "https://github.com/zanwei/design-dna/tree/593e39bc9e3652734653bd75544a333d7d43615e",
-  "commit": "593e39bc9e3652734653bd75544a333d7d43615e",
-  "license": "MIT",
-  "stars": 2222,
-  "pushed_at": "2026-08-28T01:58:49Z",
-  "signals": {
-   "stars": 2222,
-   "skill_mentions": 1,
-   "repo_mentions": 1,
-   "awesome_lists": 0,
-   "official": false
   }
  },
  {
@@ -30240,34 +29992,6 @@
    "skill_mentions": 1,
    "repo_mentions": 1,
    "awesome_lists": 0,
-   "official": false
-  }
- },
- {
-  "name": "auteur",
-  "description": "Design and build complete web experiences from scratch — award-level product and marketing pages, cinematic scroll-directed sites where the page is directed like a film, and multi-screen products (app, dashboard, admin, settings, onboarding, docs site) built as one design system with every component, state and route in one style. Use whenever the user wants to create or redesign a landing page, website, hero section, portfolio, promo or product page; wants scroll animations, storytelling pages, or a site that feels like a movie; or says \"make it beautiful\", \"make it wow\", \"cinematic\", or \"design system\" — even if they name no technique. Generates its own assets via local CLIs (images, video frames, depth maps, 3D), and gates every ship with an executable anti-slop linter and a screenshot verification loop. Not for polishing a UI someone else built, and not for backend-only work.",
-  "category": "frontend-ui",
-  "tags": [
-   "refactoring-quality",
-   "documentation",
-   "api-backend"
-  ],
-  "quality": 3,
-  "score": 4.08,
-  "repo": "agiwhitelist/auteur",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/agiwhitelist/auteur/_root",
-  "files": 10,
-  "source_url": "https://github.com/agiwhitelist/auteur/tree/9bca227df9877e60dc45d49783c8cbd885eccd9b",
-  "commit": "9bca227df9877e60dc45d49783c8cbd885eccd9b",
-  "license": "MIT",
-  "stars": 942,
-  "pushed_at": "2026-08-06T20:06:09Z",
-  "signals": {
-   "stars": 942,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
    "official": false
   }
  },
@@ -31336,7 +31060,7 @@
  },
  {
   "name": "better-ui",
-  "description": "Polishes and improves the UI in your project. Covers concentric",
+  "description": "Polishes and improves the UI in your project. Covers concentric border radius, optical alignment, surface depth, contextual icons, hit areas and more.",
   "category": "frontend-ui",
   "tags": [],
   "quality": 3,
@@ -31360,7 +31084,7 @@
  },
  {
   "name": "design-frontend-dev",
-  "description": "\"Clean Impeccable frontend design skill. Use when the user wants to",
+  "description": "Clean Impeccable frontend design skill. Use when the user wants to design, redesign, critique, audit, polish, harden, optimize, adapt, clarify, colorize, animate, or otherwise improve a frontend interface. Covers websites, landing pages, dashboards, product UI, app shells, components, forms, onboarding, empty states, accessibility, responsive behavior, visual hierarchy, UX copy, motion, design systems, anti-pattern detection, and AI-looking UI cleanup. This clean Companion edition is agent-only: no CLI, no hooks, no live mode, no install commands, no external commercial workflow.",
   "category": "frontend-ui",
   "tags": [],
   "quality": 3,
@@ -31432,34 +31156,6 @@
    "stars": 1161,
    "skill_mentions": 0,
    "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "native-feel-cross-platform-desktop",
-  "description": "Use when the user is designing, prototyping, or rewriting a desktop app that must run on multiple OSes (macOS + Windows, optionally Linux) AND feel indistinguishable from a native app to its users — fast launch, native windowing, native input handling, native materials. Trigger words include \"cross-platform desktop\", \"Electron alternative\", \"Tauri vs native\", \"WebView wrapper\", \"near-native performance\", \"Raycast architecture\", \"WebKit/WebView2 quirks\", \"WKWebView\", \"system tray app\", \"global hotkey app\", \"launcher app\". Do NOT trigger this skill for pure web apps, pure mobile apps, or for greenfield projects that have no native-feel requirement.",
-  "category": "frontend-ui",
-  "tags": [
-   "cloud-infra",
-   "mobile",
-   "performance"
-  ],
-  "quality": 3,
-  "score": 3.7,
-  "repo": "yetone/native-feel-skill",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/yetone/native-feel-skill/_root",
-  "files": 4,
-  "source_url": "https://github.com/yetone/native-feel-skill/tree/9bd88c6378e1a80a4da165f3ee7bebb761a74945",
-  "commit": "9bd88c6378e1a80a4da165f3ee7bebb761a74945",
-  "license": "MIT",
-  "stars": 1984,
-  "pushed_at": "2026-05-30T15:12:34Z",
-  "signals": {
-   "stars": 1984,
-   "skill_mentions": 0,
-   "repo_mentions": 0,
    "awesome_lists": 1,
    "official": false
   }
@@ -36247,32 +35943,6 @@
   }
  },
  {
-  "name": "app-store-preflight-skills",
-  "description": "Scan an iOS/macOS Xcode project for common App Store rejection patterns before submission. Use when preparing an app for App Store review, after receiving a rejection from Apple, or when auditing metadata, subscriptions, privacy manifests, entitlements, or design compliance. Integrates with the asc CLI for metadata inspection.",
-  "category": "mobile",
-  "tags": [
-   "coding-implementation"
-  ],
-  "quality": 4,
-  "score": 4.46,
-  "repo": "truongduy2611/app-store-preflight-skills",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/truongduy2611/app-store-preflight-skills/_root",
-  "files": 3,
-  "source_url": "https://github.com/truongduy2611/app-store-preflight-skills/tree/cfd9c73577300f9310ca892fefd38fbe1abd73cb",
-  "commit": "cfd9c73577300f9310ca892fefd38fbe1abd73cb",
-  "license": "MIT",
-  "stars": 1446,
-  "pushed_at": "2026-10-17T09:21:43Z",
-  "signals": {
-   "stars": 1446,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "assess-react-native-migration",
   "description": "Assesses whether and how an existing mobile product should migrate to React Native. Use when auditing one or more product repositories for migration readiness, including products whose iOS, Android, and other clients live in separate directories or repositories; choosing brownfield, greenfield, or a checkpoint-based path; defining a representative trial; or preparing a baseline and ROI decision before implementation. When product scope or material evidence is unavailable, grills the stakeholder with exactly one question per turn instead of sending a questionnaire.",
   "category": "mobile",
@@ -37867,32 +37537,6 @@
    "skill_mentions": 0,
    "repo_mentions": 1,
    "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "optim-agent",
-  "description": "Use when the user wants to optimize configurable system parameters against a measurable scalar objective, especially for model training, inference, quantitative strategies, reinforcement learning, scientific workflows, or other expensive black-box evaluations where reading the project can improve trial selection.",
-  "category": "performance",
-  "tags": [
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 4.0,
-  "repo": "Optim-Agent/optim-agent",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/Optim-Agent/optim-agent/_root",
-  "files": 12,
-  "source_url": "https://github.com/Optim-Agent/optim-agent/tree/39e5f94b5e19d041a9175407ac0ea41c101d100e",
-  "commit": "39e5f94b5e19d041a9175407ac0ea41c101d100e",
-  "license": "MIT",
-  "stars": 801,
-  "pushed_at": "2026-08-14T19:09:11Z",
-  "signals": {
-   "stars": 801,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
    "official": false
   }
  },
@@ -40210,7 +39854,7 @@
  },
  {
   "name": "plan-pr",
-  "description": "Turn a prompt, bug report, issue ID, or ticket URL into a",
+  "description": "Turn a prompt, bug report, issue ID, or ticket URL into a repository-grounded implementation plan for human approval. Use when the user asks to plan a PR, prepare a ticket for implementation, work out how to build a feature, or set up the plan-pr workflow. Reads tracker context and repo rules, routes to a fixed set of design and TDD skills, and defines observable acceptance criteria. After approval the same agent implements, then invokes ship-pr-dev. For shipping an existing branch or fixing PR CI without a planning request, use ship-pr-dev directly.",
   "category": "planning-specs",
   "tags": [
    "debugging"
@@ -44490,7 +44134,7 @@
  },
  {
   "name": "detecting-sql-injection-via-waf-logs",
-  "description": "Analyze WAF (ModSecurity/AWS WAF/Cloudflare) logs to detect SQL injection",
+  "description": "Analyze WAF (ModSecurity/AWS WAF/Cloudflare) logs to detect SQL injection attack campaigns. Parses ModSecurity audit logs and JSON WAF event logs to identify SQLi patterns (UNION SELECT, OR 1=1, SLEEP(), BENCHMARK()), tracks attack sources, correlates multi-stage injection attempts, and generates incident reports with OWASP classification.",
   "category": "security",
   "tags": [
    "cloud-infra"
@@ -44544,7 +44188,7 @@
  },
  {
   "name": "exploiting-sql-injection-vulnerabilities",
-  "description": "'Identifies and exploits SQL injection vulnerabilities in web applications",
+  "description": "'Identifies and exploits SQL injection vulnerabilities in web applications during authorized penetration tests using manual techniques and automated tools like sqlmap. The tester detects injection points through error-based, union-based, blind boolean, and time-based blind techniques across all major database engines (MySQL, PostgreSQL, MSSQL, Oracle) to demonstrate data extraction, authentication bypass, and potential remote code execution. Activates for requests involving SQL injection testing, SQLi exploitation, database security assessment, or injection vulnerability verification.",
   "category": "security",
   "tags": [
    "data-databases"
@@ -44570,7 +44214,7 @@
  },
  {
   "name": "exploiting-sql-injection-with-sqlmap",
-  "description": "Detecting and exploiting SQL injection vulnerabilities using sqlmap to",
+  "description": "Detecting and exploiting SQL injection vulnerabilities using sqlmap to extract database contents during authorized penetration tests.",
   "category": "security",
   "tags": [
    "data-databases"
@@ -44595,35 +44239,8 @@
   }
  },
  {
-  "name": "deploying-osquery-for-endpoint-monitoring",
-  "description": "'Deploys and configures osquery for real-time endpoint monitoring using",
-  "category": "security",
-  "tags": [
-   "cloud-infra",
-   "api-backend"
-  ],
-  "quality": 3,
-  "score": 5.92,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/deploying-osquery-for-endpoint-monitoring/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/deploying-osquery-for-endpoint-monitoring",
-  "files": 8,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/deploying-osquery-for-endpoint-monitoring",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 1,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "analyzing-web-server-logs-for-intrusion",
-  "description": "Parse Apache and Nginx access logs to detect SQL injection attempts,",
+  "description": "Parse Apache and Nginx access logs to detect SQL injection attempts, local file inclusion, directory traversal, web scanner fingerprints, and brute-force patterns. Uses regex-based pattern matching against OWASP attack signatures, GeoIP enrichment for source attribution, and statistical anomaly detection for request frequency and response size outliers.",
   "category": "security",
   "tags": [
    "cloud-infra",
@@ -44650,7 +44267,7 @@
  },
  {
   "name": "implementing-azure-defender-for-cloud",
-  "description": "'Enable Microsoft Defender for Cloud (CSPM + CWPP) across VMs, containers,",
+  "description": "'Enable Microsoft Defender for Cloud (CSPM + CWPP) across VMs, containers, SQL, storage, and Key Vault, using Azure Policy for evaluation, Log Analytics for telemetry, Azure Arc for hybrid coverage, and Logic Apps for automated response. Use for Azure security monitoring, adaptive remediation, or regulatory compliance assessment; not for non-Azure-only protection or identity defense (Defender for Identity).",
   "category": "security",
   "tags": [
    "coding-implementation",
@@ -44677,7 +44294,7 @@
  },
  {
   "name": "implementing-pam-for-database-access",
-  "description": "Deploy privileged access management for database systems including Oracle,",
+  "description": "Deploy privileged access management for database systems including Oracle, SQL Server, PostgreSQL, and MySQL, covering session proxy configuration, credential vaulting, query auditing, dynamic credential generation, and least-privilege database roles. Use when securing DBA access, implementing database PAM controls, or auditing privileged database sessions.",
   "category": "security",
   "tags": [
    "coding-implementation",
@@ -44703,56 +44320,8 @@
   }
  },
  {
-  "name": "performing-cloud-forensics-with-aws-cloudtrail",
-  "description": "Investigate AWS account compromise by querying CloudTrail with boto3's LookupEvents",
-  "category": "security",
-  "tags": [],
-  "quality": 3,
-  "score": 5.92,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/performing-cloud-forensics-with-aws-cloudtrail/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/performing-cloud-forensics-with-aws-cloudtrail",
-  "files": 4,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/performing-cloud-forensics-with-aws-cloudtrail",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 1,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "performing-cloud-log-forensics-with-athena",
-  "description": "'Uses AWS Athena to query CloudTrail, VPC Flow Logs, S3 access logs,",
-  "category": "security",
-  "tags": [],
-  "quality": 3,
-  "score": 5.92,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/performing-cloud-log-forensics-with-athena/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/performing-cloud-log-forensics-with-athena",
-  "files": 5,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/performing-cloud-log-forensics-with-athena",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 1,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "performing-second-order-sql-injection",
-  "description": "Detect and exploit second-order SQL injection vulnerabilities where malicious",
+  "description": "Detect and exploit second-order SQL injection vulnerabilities where malicious input is stored in a database and later executed in an unsafe SQL query during a different application operation.",
   "category": "security",
   "tags": [],
   "quality": 3,
@@ -45219,33 +44788,6 @@
   }
  },
  {
-  "name": "security-detection-rule-management",
-  "description": "Create, tune, and manage Elastic Security detection rules (SIEM and Endpoint). Use for false positives, exceptions, new coverage, noisy rules, or rule management via Kibana API.",
-  "category": "security",
-  "tags": [
-   "api-backend",
-   "testing-qa"
-  ],
-  "quality": 3,
-  "score": 5.12,
-  "repo": "elastic/agent-skills",
-  "path": "plugins/security/skills/detection-rule-management/SKILL.md",
-  "vendored_path": "vendor/elastic/agent-skills/plugins/security/skills/detection-rule-management",
-  "files": 11,
-  "source_url": "https://github.com/elastic/agent-skills/tree/c0a85e3f7d409db057fece802660627cecf7022c/plugins/security/skills/detection-rule-management",
-  "commit": "c0a85e3f7d409db057fece802660627cecf7022c",
-  "license": "Apache-2.0",
-  "stars": 619,
-  "pushed_at": "2026-12-11T21:51:21Z",
-  "signals": {
-   "stars": 619,
-   "skill_mentions": 0,
-   "repo_mentions": 2,
-   "awesome_lists": 1,
-   "official": true
-  }
- },
- {
   "name": "security-generate-security-sample-data",
   "description": "Generate sample security events, attack scenarios, and synthetic alerts for Elastic Security. Use when demoing, populating dashboards, testing detection rules, or setting up a POC.",
   "category": "security",
@@ -45380,7 +44922,7 @@
  },
  {
   "name": "analyzing-ethereum-smart-contract-vulnerabilities",
-  "description": "Perform static and symbolic analysis of Solidity smart contracts using",
+  "description": "Perform static and symbolic analysis of Solidity smart contracts using Slither and Mythril to detect reentrancy, integer overflow, access control, and other vulnerability classes before deployment to Ethereum mainnet.",
   "category": "security",
   "tags": [],
   "quality": 4,
@@ -45683,34 +45225,6 @@
   }
  },
  {
-  "name": "vibesec",
-  "description": "Bug-hunter secure coding rules and audit workflow for web applications. Use when writing, modifying, or reviewing web code that handles authentication, authorization, webhooks, database queries, APIs, user input rendered in HTML/SVG/Markdown, redirects, outbound URL fetching, file uploads, or XML parsing, or when the user asks for a security review or audit. Do not load for pure styling, copy, or static layout edits.",
-  "category": "security",
-  "tags": [
-   "debugging",
-   "data-databases",
-   "api-backend"
-  ],
-  "quality": 4,
-  "score": 4.86,
-  "repo": "BehiSecc/VibeSec-Skill",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/BehiSecc/VibeSec-Skill/_root",
-  "files": 3,
-  "source_url": "https://github.com/BehiSecc/VibeSec-Skill/tree/1d5b2af0cbb52fe6867df3919d0597d90f1fedf6",
-  "commit": "1d5b2af0cbb52fe6867df3919d0597d90f1fedf6",
-  "license": "Apache-2.0",
-  "stars": 1455,
-  "pushed_at": "2026-11-26T08:19:36Z",
-  "signals": {
-   "stars": 1455,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 2,
-   "official": false
-  }
- },
- {
   "name": "skill-security-audit",
   "description": "Audit an Agent Skill, MCP server, connector, or desktop extension before installation by tracing code, dependencies, permissions, credentials, data flow, and irreversible actions.",
   "category": "security",
@@ -45847,7 +45361,7 @@
  },
  {
   "name": "analyzing-api-gateway-access-logs",
-  "description": "'Parses API Gateway access logs (AWS API Gateway, Kong, Nginx) to detect",
+  "description": "'Parses API Gateway access logs (AWS API Gateway, Kong, Nginx) to detect BOLA/IDOR attacks, rate limit bypass, credential scanning, and injection attempts. Uses pandas for statistical analysis of request patterns and anomaly detection. Use when investigating API abuse or building API-specific threat detection rules.",
   "category": "security",
   "tags": [
    "cloud-infra"
@@ -45872,32 +45386,8 @@
   }
  },
  {
-  "name": "analyzing-azure-activity-logs-for-threats",
-  "description": "'Queries Azure Monitor activity logs and sign-in logs via azure-monitor-query",
-  "category": "security",
-  "tags": [],
-  "quality": 3,
-  "score": 4.42,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/analyzing-azure-activity-logs-for-threats/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/analyzing-azure-activity-logs-for-threats",
-  "files": 4,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/analyzing-azure-activity-logs-for-threats",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 0,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
   "name": "analyzing-docker-container-forensics",
-  "description": "Investigate compromised Docker containers by analyzing images, layers,",
+  "description": "Investigate compromised Docker containers by analyzing images, layers, volumes, logs, and runtime artifacts to identify malicious activity and evidence.",
   "category": "security",
   "tags": [],
   "quality": 3,
@@ -45907,61 +45397,6 @@
   "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/analyzing-docker-container-forensics",
   "files": 4,
   "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/analyzing-docker-container-forensics",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 0,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "analyzing-kubernetes-audit-logs",
-  "description": "Parses Kubernetes API server audit logs (JSON lines) to detect exec-into-pod, secret access, RBAC modifications, privileged pod creation, and anonymous API access, and builds SIEM detection rules from the event patterns. Use when investigating a suspected cluster compromise, reconstructing what an attacker did through the API server, or writing Kubernetes-specific detection content. Keywords: audit policy, audit log, kube-apiserver, exec into pod, RBAC change, anonymous access, detection rules. Do not use for syscall-level detection inside a running container - use detecting-container-runtime-threats-with-falco.  '",
-  "category": "security",
-  "tags": [
-   "cloud-infra",
-   "api-backend",
-   "ci-cd-devops"
-  ],
-  "quality": 3,
-  "score": 4.42,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/analyzing-kubernetes-audit-logs/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/analyzing-kubernetes-audit-logs",
-  "files": 4,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/analyzing-kubernetes-audit-logs",
-  "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
-  "license": "Apache-2.0",
-  "stars": 37485,
-  "pushed_at": "2026-12-10T04:50:04Z",
-  "signals": {
-   "stars": 37485,
-   "skill_mentions": 0,
-   "repo_mentions": 17,
-   "awesome_lists": 1,
-   "official": false
-  }
- },
- {
-  "name": "analyzing-linux-audit-logs-for-intrusion",
-  "description": "'Uses the Linux Audit framework (auditd) with ausearch and aureport utilities",
-  "category": "security",
-  "tags": [
-   "cloud-infra",
-   "languages-frameworks"
-  ],
-  "quality": 3,
-  "score": 4.42,
-  "repo": "mukul975/Anthropic-Cybersecurity-Skills",
-  "path": "skills/analyzing-linux-audit-logs-for-intrusion/SKILL.md",
-  "vendored_path": "vendor/mukul975/Anthropic-Cybersecurity-Skills/skills/analyzing-linux-audit-logs-for-intrusion",
-  "files": 4,
-  "source_url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills/tree/87435c9b130524649ac81fbc06a886d074600ba5/skills/analyzing-linux-audit-logs-for-intrusion",
   "commit": "87435c9b130524649ac81fbc06a886d074600ba5",
   "license": "Apache-2.0",
   "stars": 37485,
@@ -48470,7 +47905,7 @@
  },
  {
   "name": "migrate-to-e2e",
-  "description": "Moves an existing Playwright, Cypress, Selenium, Appium, Detox, Maestro, XCUITest, or TesterArmy suite to e2e one slice at a time, with the old suite running beside the new one until each ported test is proven. Keeps a MIGRATION.md progress file so any later session resumes where the last stopped. Optionally plants a defect to show both suites catch it. Use for /migrate-to-e2e, \"migrate our tests to e2e\", \"port these Maestro flows\", \"move our TesterArmy tests\", or when a project has an e2e config and an older suite still running.",
+  "description": "Moves an existing Playwright, Cypress, Selenium, Appium, Detox, Espresso, Maestro, XCUITest, or TesterArmy suite to e2e one slice at a time, with the old suite running beside the new one until each ported test is proven. Keeps a MIGRATION.md progress file so any later session resumes where the last stopped. Optionally plants a defect to show both suites catch it. Use for /migrate-to-e2e, \"migrate our tests to e2e\", \"port these Maestro flows\", \"move our TesterArmy tests\", or when a project has an e2e config and an older suite still running.",
   "category": "testing-qa",
   "tags": [
    "data-databases"
@@ -48761,34 +48196,6 @@
   }
  },
  {
-  "name": "playwright-skill",
-  "description": "Read this before writing, changing or fixing any Playwright test, playwright.config or playwright-cli command, including simple ones: Playwright (now 1.66) changes APIs and CLI flags every release, and these guides are verified against it, unlike training data. Covers locators, a failing or flaky test, a trace.zip or error message, playwright.config and projects, network mocking, auth, visual and accessibility testing, Docker and CI sharding, playwright-cli browser automation, Playwright Test Agents, page objects, migrating from Cypress or Selenium, and QA work: test case design, bug reports from failures, automating manual test cases, and reviewing tests. TypeScript and JavaScript.",
-  "category": "testing-qa",
-  "tags": [
-   "ci-cd-devops",
-   "coding-implementation",
-   "debugging"
-  ],
-  "quality": 4,
-  "score": 4.74,
-  "repo": "testdino-hq/playwright-skill",
-  "path": "SKILL.md",
-  "vendored_path": "vendor/testdino-hq/playwright-skill/_root",
-  "files": 4,
-  "source_url": "https://github.com/testdino-hq/playwright-skill/tree/0560e624476a14b9e5de2a25ebc71a22cdc8a3fc",
-  "commit": "0560e624476a14b9e5de2a25ebc71a22cdc8a3fc",
-  "license": "MIT",
-  "stars": 434,
-  "pushed_at": "2026-12-11T12:58:57Z",
-  "signals": {
-   "stars": 434,
-   "skill_mentions": 0,
-   "repo_mentions": 1,
-   "awesome_lists": 3,
-   "official": false
-  }
- },
- {
   "name": "playwright-core",
   "description": "Battle-tested Playwright patterns for writing and debugging reliable E2E, API, component, visual, accessibility, and security tests. Use when you need locator strategy, assertions, fixtures, network mocking, auth flows, trace debugging, or framework recipes for React, Next.js, Vue, and Angular. TypeScript and JavaScript.",
   "category": "testing-qa",
@@ -48922,7 +48329,7 @@
  },
  {
   "name": "screen-reader-testing",
-  "description": "Practical guide to testing web applications with screen readers for comprehensive accessibility validation.",
+  "description": "Test web forms and announcements with screen readers, including VoiceOver on Safari. Check navigation, ARIA and dynamic feedback.",
   "category": "testing-qa",
   "tags": [
    "frontend-ui"
@@ -49901,7 +49308,7 @@
  },
  {
   "name": "tdd",
-  "description": "Test-driven development. Use when the user wants to build features",
+  "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
   "category": "testing-qa",
   "tags": [],
   "quality": 3,
