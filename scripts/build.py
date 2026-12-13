@@ -173,7 +173,18 @@ def final(a):
     for c in capped:
         if len(out) >= a.target: break
         if c["id"] not in ids: out.append(c); ids.add(c["id"])
-    # vendor
+    # vendor: use the commit actually cloned; drop skills that vanished upstream since discovery
+    pr = os.path.join(a.dir, "pool_records.json")
+    actual = {k: v.get("sha") for k, v in json.load(open(pr)).items()} if os.path.exists(pr) else {}
+    def present(c): return os.path.isfile(os.path.join(a.clones, c["repo"].replace("/", "__"), c["path"]))
+    gone = [c["id"] for c in out if not present(c)]
+    if gone:
+        print(f"{len(gone)} skills missing in clones; backfilling", file=sys.stderr)
+        out = [c for c in out if present(c)]
+        for c in capped:
+            if len(out) >= a.target: break
+            if c["id"] not in ids and present(c): out.append(c); ids.add(c["id"])
+    for c in out: c["sha"] = actual.get(c["repo"]) or c["sha"]
     shutil.rmtree(os.path.join(ROOT, "vendor"), ignore_errors=True)
     catalog = []
     for c in out:
