@@ -18,13 +18,13 @@ TAXONOMY = [
  ("mobile", "Mobile Development", r"mobile|ios\b|android|swift(ui)?|kotlin|flutter|react native|expo\b|xcode|jetpack"),
  ("performance", "Performance & Optimization", r"performance|optimi[sz]|profil|latency|benchmark|caching|memory leak|bundle size|web vitals|lighthouse"),
  ("ai-ml-llm", "AI, ML & LLM Engineering", r"\bllm\b|machine learning|\bml\b|model training|fine.tun|prompt engineer|\brag\b|embedding|openai|anthropic|claude api|hugging ?face|pytorch|tensorflow|langchain|langgraph|evals?\b|inference|transformers"),
- ("agent-tooling", "Agent Tooling, MCP & Skills", r"\bmcp\b|model context protocol|skill|subagent|sub-agent|agent|claude code|codex|cursor|hook|slash command|plugin|prompt|context engineer|memory"),
+ ("agent-tooling", "Agent Tooling, MCP & Skills", r"mcp\b|model context protocol|subagents?\b|sub-agents?\b|multi-agent|agentic (coding|workflow|engineer)|coding agents?\b|claude code|claude\.md|agents\.md|codex\b|cursor (rules|ide)|gemini cli|opencode|slash commands?\b|skill\.md|(creat|writ|author|build)\w* (a |new )?skills?\b|skill (creat|author|develop|eval)|hooks?\b.*(claude|agent)|context engineer|agent (orchestrat|harness|workflow|team|memory|config)|prompt engineer"),
  ("languages-frameworks", "Language & Framework Expertise", r"python|typescript|javascript|\bjava\b|c\+\+|c#|\.net|ruby|php|elixir|haskell|scala|zig|wasm|webassembly|framework|library"),
- ("coding-implementation", "Coding & Implementation", r"\bcode\b|coding|implement|programm|develop|software|scaffold|boilerplate|generator|cli\b|script|automat"),
+ ("coding-implementation", "Coding & Implementation", r"code\b|codebase|coding\b|implement|programm|software (develop|engineer)|developers?\b|scaffold|boilerplate|code ?gen|cli\b|scripts?\b|shell\b|bash\b|regex"),
 ]
 NONDEV = r"marketing|\bseo\b|social media|copywrit|sales\b|finance|financial|invest|trading|stock|accounting|tax\b|legal|lawyer|contract review|medical|health|clinical|fitness|recipe|cooking|travel|real estate|\bhr\b|recruit|resume|cover letter|email (campaign|marketing)|newsletter|tiktok|instagram|youtube|podcast|music|video edit|image gen|novel|fiction|story|poetry|screenplay|short drama|astrology|tarot|journal(ing)?\b|academic paper|thesis|meditation|crypto(currency)? trad"
-_C = [(k, n, re.compile(p, re.I)) for k, n, p in TAXONOMY]
-_N = re.compile(NONDEV, re.I)
+_C = [(k, n, re.compile(r"(?<![a-z0-9])(?:" + p + ")", re.I)) for k, n, p in TAXONOMY]
+_N = re.compile(r"(?<![a-z0-9])(?:" + NONDEV + ")", re.I)
 NAMES = {k: n for k, n, _ in TAXONOMY}; NAMES["other-dev"] = "Other Development"; NAMES["non-dev"] = "Non-Development (not counted)"
 def classify(name, desc, path=""):
     name_t = f"{name} {path}".replace("-", " ").replace("_", " ")
@@ -36,7 +36,8 @@ def classify(name, desc, path=""):
     nd = len(_N.findall(text))
     devscore = sum(v for k, v in scores.items() if k not in ("agent-tooling",))
     if nd and nd * 2 >= devscore: return "non-dev", ["non-dev"]
-    if not scores: return "other-dev", []
+    if devscore < 2 and "agent-tooling" not in scores: return "non-dev", ["weak-signal"]
+    if not scores: return "non-dev", ["unclassified"]
     # agent-tooling and coding are generic: demote unless nothing else
     pri = sorted(scores.items(), key=lambda kv: (-(kv[1] * (0.4 if kv[0] in ("agent-tooling", "coding-implementation", "languages-frameworks") else 1)), [k for k, _, _ in TAXONOMY].index(kv[0])))
     return pri[0][0], [k for k, _ in pri[1:4]]

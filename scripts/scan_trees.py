@@ -5,16 +5,20 @@ import json, subprocess, sys, os, concurrent.futures as cf
 src, out = sys.argv[1], sys.argv[2]
 repos = json.load(open(src))
 res = json.load(open(out)) if os.path.exists(out) else {}
+res = {k: v for k, v in res.items() if "rate limit" not in v.get("error", "").lower()}
 todo = [r for r in repos if r not in res]
 def scan(fn):
     r = subprocess.run(["gh","api",f"repos/{fn}/git/trees/HEAD?recursive=1"],capture_output=True,text=True)
-    if r.returncode != 0: return fn, {"error": r.stderr.strip()[:200]}
+    if r.returncode != 0:
+        if "rate limit" in r.stderr.lower(): return fn, None  # retry on next run
+        return fn, {"error": r.stderr.strip()[:200]}
     d = json.loads(r.stdout)
     paths = [t["path"] for t in d.get("tree",[]) if t["type"]=="blob" and t["path"].split("/")[-1].lower()=="skill.md"]
     lic = [t["path"] for t in d.get("tree",[]) if t["type"]=="blob" and "/" not in t["path"] and t["path"].upper().startswith(("LICENSE","LICENCE","COPYING"))]
     return fn, {"skills": paths, "truncated": d.get("truncated",False), "license_files": lic, "tree_sha": d.get("sha")}
 with cf.ThreadPoolExecutor(8) as ex:
     for i,(fn,v) in enumerate(ex.map(scan, todo)):
+        if v is None: continue
         res[fn]=v
         if i%50==0:
             json.dump(res,open(out,"w")); print(i,len(todo),file=sys.stderr)

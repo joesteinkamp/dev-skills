@@ -1,20 +1,29 @@
-# STATE — dev-skills collection run
+# STATE: dev-skills collection run (paused 2026-12-13, usage limit)
 
-Goal: collect 1,000+ of the best software-development agent skills. Vendor those that live in public GitHub repos; keep the rest as link-only entries. Categorize everything.
+Goal: 1,000+ of the best software-development agent skills. Vendor those in public GitHub repos; keep the rest link-only; categorize everything.
 
-## Pipeline (scripts/)
-1. `discover_repos.py`: GitHub repo search (topics and keywords), producing data/repos_search.json
-2. `harvest_lists.py` + `repo_meta.py`: GitHub links from the awesome lists, plus their metadata (GraphQL)
-3. `scan_trees.py`: SKILL.md paths per repo (trees API)
-4. `collect.py`: sparse clones and frontmatter parsing, producing records.json
-5. `build.py`: dedupe, classify, vendor/, catalog.json, external.json, categories/*.md, README.md
+## Done
+- Pipeline scripts in `scripts/`:
+  - `discover_repos.py` / `harvest_lists.py` / `repo_meta.py`: discovery
+  - `scan_trees.py` (API) and `scan_git.py` (API-free; use this one)
+  - `collect.py`: sparse clone and frontmatter parse
+  - `build.py select|final`: scoring, LLM-label merge, vendoring, catalogs
+  - `gen_html.py`: index.html browser
+- Discovery snapshot in `data/discovery/*.json.gz`:
+  - meta_all: 15k repos
+  - scan*: SKILL.md paths
+  - records_all: 1,500 repos, ~66k parsed skills, 45k unique
+- Research in `data/research/*.jsonl`: ~7k marketplace, social, X, and LinkedIn entries (marketplaces, social, lead), plus their summaries
+- First trial build: 15,146 dev skills (1.4 GB). Rejected as too large and noisy for a "best of", and deleted.
 
-Scratch data lives at /tmp/claude-1001/s/120044283679/scratchpad/data (not durable; re-run the scripts to rebuild).
-Agent research output: scratchpad/agents/{marketplaces,social}.jsonl
+## Remaining (in order)
+1. gunzip `data/discovery/*` into a scratch dir. Merge `records5.json` (partial, cut off by disk-full) into records_all. Optionally resume `collect.py scan5_sel.json`. Watch disk: clones reached 27 GB. Collect only repos ≥100★ or ones agents referenced, then delete the clones after the final build.
+2. `build.py select --records ... --meta meta_all.json --external data/research/*.jsonl --lists list_links.json --out-dir D` writes about 3,600 candidates.
+3. LLM review: split candidates.json across about 6 sonnet subagents. Each writes `D/labels/<n>.json` = `{id: {is_dev, category, quality 1-5}}`. Categories are the keys in `scripts/classify.py`.
+4. `build.py final --dir D --clones C --external ...` vendors about 2,500. It needs clones only for the selected repos.
+5. `gen_html.py`. Refuter check: a random 100 from catalog.json, with ≤5 non-dev or misfiled. Then commit and propose the Change Log entry. Don't push.
 
-## Status
-- [x] repo init, branch ai/claude-collect
-- [ ] discovery and scan
-- [ ] collect and vendor
-- [ ] external (link-only) merge
-- [ ] final verification (counts printed)
+## Gotchas
+- The GitHub REST trees API hit secondary rate limits. Use `scan_git.py`, which works through git clones.
+- The `pkill -f` pattern matched its own shell. Kill by PID.
+- Disk filled at 27 GB of clones, so keep clones sparse and delete them after vendoring.

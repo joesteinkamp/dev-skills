@@ -1,116 +1,263 @@
 #!/usr/bin/env python3
-"""Dedupe, classify, select, vendor, and write catalogs.
-usage: build.py records.json meta.json clones_dir external.jsonl [--min-stars N] [--no-copy]"""
-import json, sys, os, shutil, re, argparse, collections
-sys.path.insert(0, os.path.dirname(__file__)); from classify import classify, NAMES
-ap = argparse.ArgumentParser(); ap.add_argument("records"); ap.add_argument("meta"); ap.add_argument("clones"); ap.add_argument("external")
-ap.add_argument("--min-stars", type=int, default=0); ap.add_argument("--no-copy", action="store_true"); a = ap.parse_args()
+"""Two-stage builder.
+
+  build.py select  --records R.json --meta M.json --external E.jsonl --lists L.json --out-dir D [--pool 3600]
+      dedupe -> regex prefilter -> license/quality gates -> score -> D/candidates.json (ranked pool for LLM review)
+      and index-all.json (every unique skill discovered, link-only, written to repo root)
+  build.py final   --dir D --clones C --external E.jsonl [--target 2500] [--per-repo-cap 30] [--floor 60]
+      reads D/candidates.json + D/labels/*.json (LLM review) -> vendor/, catalog.json, external.json,
+      categories/*.md, README.md
+"""
+import argparse, collections, glob, json, math, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from classify import classify, NAMES
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-recs = json.load(open(a.records)); meta = json.load(open(a.meta))
-MAX_FILE, MAX_DIR = 1_000_000, 8_000_000
-SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"}
-# ---- gather + dedupe
-cands = []
-for fn, v in recs.items():
-    m = meta.get(fn, {}); stars = m.get("stargazers_count") or 0
-    for s in v.get("skills", []):
-        cands.append({**s, "repo": fn, "stars": stars, "sha": v["sha"], "license": m.get("license"), "pushed_at": m.get("pushed_at")})
-cands.sort(key=lambda c: (-c["stars"], c["pushed_at"] or ""), reverse=False)
-seen_h, seen_nd, uniq = set(), set(), []
-for c in cands:
-    nd = (re.sub(r"[^a-z0-9]", "", c["name"].lower()), re.sub(r"\s+", " ", c["description"].lower())[:160])
-    if c["hash"] in seen_h or nd in seen_nd: continue
-    seen_h.add(c["hash"]); seen_nd.add(nd); uniq.append(c)
-for c in uniq:
-    c["category"], c["tags"] = classify(c["name"], c["description"], c["dir"])
-dev = [c for c in uniq if c["category"] != "non-dev" and c["stars"] >= a.min_stars]
-nondev = [c for c in uniq if c["category"] == "non-dev"]
-print(f"candidates={len(cands)} unique={len(uniq)} dev(>= {a.min_stars}★)={len(dev)} nondev={len(nondev)}", file=sys.stderr)
-# ---- vendor copy
-def copy_dir(src, dst):
-    total = 0; files = 0
+PERMISSIVE = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "CC0-1.0", "CC-BY-4.0",
+              "Unlicense", "0BSD", "BSD-3-Clause-Clear", "Zlib", "CC-BY-SA-4.0", "LGPL-3.0", "GPL-3.0", "AGPL-3.0",
+              "GPL-2.0", "LGPL-2.1", "EPL-2.0", "WTFPL", "BSL-1.0", "MIT-0", "Artistic-2.0", "EUPL-1.2"}
+OFFICIAL = {"anthropics", "vercel-labs", "vercel", "google", "microsoft", "openai", "cloudflare", "stripe", "supabase",
+            "getsentry", "expo", "huggingface", "hashicorp", "trailofbits", "neondatabase", "mongodb", "firebase",
+            "netlify", "redis", "clickhouse", "github", "aws", "awslabs", "aws-samples", "nvidia", "datadog-labs",
+            "auth0", "googlecloudplatform", "googleapis", "posit-dev", "figma", "docker", "elastic", "grafana",
+            "snyk", "semgrep", "prisma", "temporalio", "dagger", "pulumi", "shopify", "twilio", "planetscale",
+            "langchain-ai", "addyosmani", "mattpocock", "obra", "jetbrains", "remotion-dev", "better-auth"}
+GENERATED = re.compile(r"via (rube|composio) mcp|rube mcp \(composio\)", re.I)
+BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".bmp", ".tiff", ".psd", ".ttf", ".otf", ".woff",
+              ".woff2", ".eot", ".zip", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".rar", ".jar", ".mp3", ".mp4",
+              ".wav", ".mov", ".avi", ".webm", ".ogg", ".flac", ".pdf", ".exe", ".dll", ".so", ".dylib", ".bin",
+              ".pyc", ".class", ".o", ".a", ".wasm", ".sqlite", ".db", ".pkl", ".npy", ".parquet", ".onnx", ".pt"}
+SECRET = re.compile(r"(^\.env)|(\.pem$)|(\.key$)|(^credentials)|(^id_rsa)|(^id_ed25519)|(\.p12$)|(\.pfx$)|(^\.npmrc$)|(^\.netrc$)", re.I)
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build", ".next", "target"}
+MAX_FILE, MAX_DIR = 500_000, 3_000_000
+
+
+def mostly_non_latin(t):
+    letters = [ch for ch in t if ch.isalpha()]
+    return bool(letters) and sum(1 for ch in letters if ord(ch) > 0x24F) / len(letters) > 0.3
+
+
+def norm_repo(u):
+    m = re.match(r"https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", u or "")
+    return f"{m.group(1)}/{m.group(2).removesuffix('.git')}".lower() if m else None
+
+
+def load_jsonl(p):
+    out = []
+    for f in p.split(","):
+        if os.path.exists(f):
+            for ln in open(f):
+                try: out.append(json.loads(ln))
+                except Exception: pass
+    return out
+
+
+# ---------------------------------------------------------------- select
+def select(a):
+    recs = json.load(open(a.records)); meta = json.load(open(a.meta)); metal = {k.lower(): v for k, v in meta.items()}
+    ext = load_jsonl(a.external); lists = json.load(open(a.lists)) if a.lists and os.path.exists(a.lists) else {}
+    list_count = collections.Counter({k.lower(): len(set(v)) for k, v in lists.items()})
+    # marketplace/social mentions: per repo and per (repo, skill-name)
+    rep_m, skill_m = collections.Counter(), collections.Counter()
+    for e in ext:
+        r = norm_repo(e.get("github_url"))
+        if not r: continue
+        rep_m[r] += 1
+        skill_m[(r, re.sub(r"[^a-z0-9]", "", (e.get("name") or "").lower().split(":")[-1]))] += 1
+    nsk = {fn: len(v.get("skills", [])) for fn, v in recs.items()}
+    cands = []
+    for fn, v in recs.items():
+        m = metal.get(fn.lower(), {})
+        for s in v.get("skills", []):
+            cands.append({**s, "repo": fn, "stars": m.get("stargazers_count") or 0, "sha": v["sha"],
+                          "license": m.get("license"), "pushed_at": m.get("pushed_at"),
+                          "aggregator": nsk[fn] > 300 or "awesome" in fn.lower()})
+    cands.sort(key=lambda c: (c["aggregator"], -c["stars"]))
+    seen_h, seen_nd, uniq = set(), set(), []
+    for c in cands:
+        nd = (re.sub(r"[^a-z0-9]", "", c["name"].lower()), re.sub(r"\s+", " ", c["description"].lower())[:160])
+        if c["hash"] in seen_h or nd in seen_nd: continue
+        seen_h.add(c["hash"]); seen_nd.add(nd); uniq.append(c)
+    tot, devn = collections.Counter(), collections.Counter()
+    for c in uniq:
+        c["category"], c["tags"] = classify(c["name"], c["description"], c["dir"])
+        tot[c["repo"]] += 1; devn[c["repo"]] += c["category"] != "non-dev"
+    # index of everything discovered (link-only)
+    idx = [{"name": c["name"], "description": c["description"][:300], "category_guess": c["category"], "repo": c["repo"],
+            "url": f"https://github.com/{c['repo']}/tree/{c['sha']}/{c['dir']}".rstrip("/"), "stars": c["stars"],
+            "license": c["license"]} for c in uniq]
+    json.dump(idx, open(os.path.join(ROOT, "index-all.json"), "w"), ensure_ascii=False)
+    stats = collections.Counter()
+    pool = []
+    for c in uniq:
+        r = c["repo"].lower(); owner = r.split("/")[0]
+        if c["category"] == "non-dev": stats["regex-nondev"] += 1; continue
+        if devn[c["repo"]] / tot[c["repo"]] < 0.5: stats["repo-mostly-nondev"] += 1; continue
+        if c["license"] not in PERMISSIVE and owner != "anthropics": stats["license-not-open"] += 1; continue
+        if len(c["description"]) < 40 or c["bytes"] < 400 or GENERATED.search(c["description"]) or mostly_non_latin(c["description"]):
+            stats["low-quality"] += 1; continue
+        key = (r, re.sub(r"[^a-z0-9]", "", c["name"].lower().split(":")[-1]))
+        c["signals"] = {"stars": c["stars"], "skill_mentions": skill_m[key], "repo_mentions": rep_m[r],
+                        "awesome_lists": list_count[r], "official": owner in OFFICIAL}
+        c["score"] = round(math.log10(c["stars"] + 1) + 1.5 * min(skill_m[key], 4) + 0.3 * min(rep_m[r], 10) ** 0.5
+                           + 0.4 * min(list_count[r], 6) + (1.5 if owner in OFFICIAL else 0) - (1.5 if c["aggregator"] else 0), 3)
+        pool.append(c)
+    pool.sort(key=lambda c: -c["score"])
+    # per-repo cap within the pool so one mega-repo can't dominate review
+    cnt, kept = collections.Counter(), []
+    for c in pool:
+        if cnt[c["repo"]] < a.pool_repo_cap: kept.append(c); cnt[c["repo"]] += 1
+    # category-balanced pool: guarantee floor per category, then fill by score
+    bycat = collections.defaultdict(list)
+    for c in kept: bycat[c["category"]].append(c)
+    chosen, ids = [], set()
+    for k, lst in bycat.items():
+        for c in lst[:a.pool_floor]: chosen.append(c); ids.add(id(c))
+    for c in kept:
+        if len(chosen) >= a.pool: break
+        if id(c) not in ids: chosen.append(c); ids.add(id(c))
+    chosen.sort(key=lambda c: -c["score"])
+    for i, c in enumerate(chosen): c["id"] = f"s{i:05d}"
+    os.makedirs(a.out_dir, exist_ok=True)
+    json.dump(chosen, open(os.path.join(a.out_dir, "candidates.json"), "w"), ensure_ascii=False)
+    print(json.dumps({"candidates": len(cands), "unique": len(uniq), "eligible": len(pool), "pool": len(chosen),
+                      "dropped": stats, "pool_by_regex_cat": collections.Counter(c["category"] for c in chosen)}, indent=1))
+
+
+# ---------------------------------------------------------------- final
+def copy_dir(src, dst, root_only=False):
+    total = files = 0
     for base, dirs, fs in os.walk(src):
+        if root_only: dirs[:] = []
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not os.path.islink(os.path.join(base, d))]
-        for f in fs:
+        for f in sorted(fs):
             p = os.path.join(base, f)
-            if os.path.islink(p): continue
+            if os.path.islink(p) or SECRET.search(f) or os.path.splitext(f)[1].lower() in BINARY_EXT: continue
             sz = os.path.getsize(p)
             if sz > MAX_FILE or total + sz > MAX_DIR: continue
-            rel = os.path.relpath(p, src); q = os.path.join(dst, rel)
-            os.makedirs(os.path.dirname(q), exist_ok=True); shutil.copyfile(p, q); total += sz; files += 1
+            q = os.path.join(dst, os.path.relpath(p, src)); os.makedirs(os.path.dirname(q), exist_ok=True)
+            shutil.copyfile(p, q); total += sz; files += 1
     return files
-catalog = []
-if not a.no_copy:
+
+
+def esc(s): return (s or "").replace("|", "\\|").replace("\n", " ").strip()[:220]
+
+
+def final(a):
+    cands = json.load(open(os.path.join(a.dir, "candidates.json")))
+    labels = {}
+    for f in sorted(glob.glob(os.path.join(a.dir, "labels", "*.json"))):
+        try: labels.update(json.load(open(f)))
+        except Exception as e: print("bad label file", f, e, file=sys.stderr)
+    missing = [c["id"] for c in cands if c["id"] not in labels]
+    print(f"labels={len(labels)} missing={len(missing)}", file=sys.stderr)
+    sel = []
+    for c in cands:
+        L = labels.get(c["id"])
+        if not L or not L.get("is_dev") or (L.get("quality") or 0) < 3 or L.get("category") not in NAMES or L["category"] in ("non-dev", "other-dev"):
+            continue
+        c["category"] = L["category"]; c["quality"] = L["quality"]
+        c["tags"] = [t for t in c.get("tags", []) if t != c["category"]]
+        sel.append(c)
+    # rank: score + quality; per-repo cap; per-category floor; target size
+    for c in sel: c["rank"] = c["score"] + 0.6 * (c["quality"] - 3)
+    sel.sort(key=lambda c: -c["rank"])
+    cnt, capped = collections.Counter(), []
+    for c in sel:
+        if cnt[c["repo"]] < a.per_repo_cap: capped.append(c); cnt[c["repo"]] += 1
+    bycat = collections.defaultdict(list)
+    for c in capped: bycat[c["category"]].append(c)
+    out, ids = [], set()
+    for k, lst in bycat.items():
+        for c in lst[:a.floor]: out.append(c); ids.add(c["id"])
+    for c in capped:
+        if len(out) >= a.target: break
+        if c["id"] not in ids: out.append(c); ids.add(c["id"])
+    # vendor
     shutil.rmtree(os.path.join(ROOT, "vendor"), ignore_errors=True)
-for c in dev:
-    o, r = c["repo"].split("/", 1)
-    vpath = os.path.join("vendor", o, r, c["dir"]) if c["dir"] else os.path.join("vendor", o, r, "_root")
-    if not a.no_copy:
+    catalog = []
+    for c in out:
+        o, r = c["repo"].split("/", 1)
+        vpath = os.path.join("vendor", o, r, c["dir"] or "_root")
         src = os.path.join(a.clones, c["repo"].replace("/", "__"), c["dir"])
-        if c["dir"] == "":  # root skill: only top-level files
-            os.makedirs(os.path.join(ROOT, vpath), exist_ok=True)
-            for f in os.listdir(src):
-                p = os.path.join(src, f)
-                if os.path.isfile(p) and not os.path.islink(p) and os.path.getsize(p) < MAX_FILE: shutil.copyfile(p, os.path.join(ROOT, vpath, f))
-        else:
-            copy_dir(src, os.path.join(ROOT, vpath))
+        nfiles = copy_dir(src, os.path.join(ROOT, vpath), root_only=(c["dir"] == ""))
         repo_root = os.path.join(a.clones, c["repo"].replace("/", "__"))
         for f in os.listdir(repo_root):
-            if f.upper().startswith(("LICENSE", "LICENCE", "COPYING")) and os.path.isfile(os.path.join(repo_root, f)):
+            if f.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE")) and os.path.isfile(os.path.join(repo_root, f)):
                 d = os.path.join(ROOT, "vendor", o, r, f)
                 if not os.path.exists(d): shutil.copyfile(os.path.join(repo_root, f), d)
-    catalog.append({"name": c["name"], "description": c["description"], "category": c["category"], "tags": c["tags"],
-        "repo": c["repo"], "path": c["path"], "vendored_path": vpath, "source_url": f"https://github.com/{c['repo']}/tree/{c['sha']}/{c['dir']}".rstrip("/"),
-        "commit": c["sha"], "license": c["license"], "stars": c["stars"], "pushed_at": c["pushed_at"]})
-catalog.sort(key=lambda x: (x["category"], -x["stars"], x["name"].lower()))
-# ---- external (link-only)
-ext, ext_seen = [], set()
-vend_repos = {c["repo"].lower() for c in catalog}
-if os.path.exists(a.external):
-    for ln in open(a.external):
-        try: e = json.loads(ln)
-        except Exception: continue
-        key = (e.get("url") or "").lower().rstrip("/")
-        gh = e.get("github_url") or ""
-        m = re.match(r"https?://github\.com/([^/]+)/([^/#?]+)", gh)
-        if m and f"{m.group(1)}/{m.group(2)}".lower().removesuffix(".git") in vend_repos and not e.get("_keep"): continue
-        if not key or key in ext_seen or not e.get("name"): continue
-        ext_seen.add(key)
+        catalog.append({"name": c["name"], "description": c["description"], "category": c["category"], "tags": c["tags"],
+                        "quality": c["quality"], "score": round(c["rank"], 2), "repo": c["repo"], "path": c["path"],
+                        "vendored_path": vpath, "files": nfiles,
+                        "source_url": f"https://github.com/{c['repo']}/tree/{c['sha']}/{c['dir']}".rstrip("/"),
+                        "commit": c["sha"], "license": c["license"], "stars": c["stars"], "pushed_at": c["pushed_at"],
+                        "signals": c["signals"]})
+    catalog.sort(key=lambda x: (x["category"], -x["score"]))
+    # external link-only: entries whose GitHub repo was not vendored, or no GitHub repo at all
+    vend = {c["repo"].lower() for c in catalog}
+    ext, seen = [], set()
+    for e in load_jsonl(a.external):
+        url = (e.get("url") or "").rstrip("/"); r = norm_repo(e.get("github_url"))
+        if not e.get("name") or not url: continue
+        if r and r in vend and not e.get("_keep"): continue
+        key = (re.sub(r"[^a-z0-9]", "", e["name"].lower()), r or url.lower())
+        if key in seen: continue
+        seen.add(key)
         cat, tags = classify(e.get("name", ""), e.get("description") or "")
-        if cat == "non-dev": continue
-        ext.append({**{k: e.get(k) for k in ("name", "description", "url", "github_url", "author", "source", "stars")}, "category": cat, "tags": tags})
-json.dump(catalog, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1, ensure_ascii=False)
-json.dump(ext, open(os.path.join(ROOT, "external.json"), "w"), indent=1, ensure_ascii=False)
-# ---- markdown
-def esc(s): return (s or "").replace("|", "\\|").replace("\n", " ")[:220]
-by = collections.defaultdict(list); exby = collections.defaultdict(list)
-for c in catalog: by[c["category"]].append(c)
-for e in ext: exby[e["category"]].append(e)
-os.makedirs(os.path.join(ROOT, "categories"), exist_ok=True)
-for f in os.listdir(os.path.join(ROOT, "categories")): os.remove(os.path.join(ROOT, "categories", f))
-order = [k for k in NAMES if k != "non-dev"]
-for k in order:
-    if not by[k] and not exby[k]: continue
-    L = [f"# {NAMES[k]}\n", f"{len(by[k])} vendored skills · {len(exby[k])} link-only entries. Sorted by source-repo stars.\n", "## Vendored (in this repo)\n",
-         "| Skill | Description | Source | ★ | License |", "|---|---|---|---|---|"]
-    for c in by[k]:
-        L.append(f"| [{esc(c['name'])}](../{c['vendored_path']}/) | {esc(c['description'])} | [{c['repo']}]({c['source_url']}) | {c['stars']} | {c['license'] or '—'} |")
-    if exby[k]:
-        L += ["\n## Link-only (outside GitHub or not vendorable)\n", "| Skill | Description | Where found |", "|---|---|---|"]
-        for e in exby[k]:
-            L.append(f"| [{esc(e['name'])}]({e['url']}) | {esc(e.get('description'))} | {e.get('source') or ''} |")
-    open(os.path.join(ROOT, "categories", f"{k}.md"), "w").write("\n".join(L) + "\n")
-rows = "\n".join(f"| [{NAMES[k]}](categories/{k}.md) | {len(by[k])} | {len(exby[k])} |" for k in order if by[k] or exby[k])
-srcs = collections.Counter(e.get("source") or "?" for e in ext)
-open(os.path.join(ROOT, "README.md"), "w").write(f"""# Dev Skills Collection
+        if cat == "non-dev" and not e.get("_keep"): continue
+        if cat == "non-dev": cat = "agent-tooling"
+        ext.append({"name": e["name"], "description": e.get("description"), "url": url, "github_url": e.get("github_url"),
+                    "author": e.get("author"), "source": e.get("source"), "stars": e.get("stars"), "category": cat, "tags": tags,
+                    "status": "no-github-repo" if not r else ("mentioned-repo-vendored" if r in vend else "github-not-vendored")})
+    ext.sort(key=lambda e: (e["category"], e["source"] or "", e["name"].lower()))
+    json.dump(catalog, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(ext, open(os.path.join(ROOT, "external.json"), "w"), indent=1, ensure_ascii=False)
+    write_markdown(catalog, ext)
+    per = collections.Counter(c["category"] for c in catalog); pere = collections.Counter(e["category"] for e in ext)
+    print(json.dumps({"vendored": len(catalog), "external_link_only": len(ext), "total": len(catalog) + len(ext),
+                      "vendored_repos": len(vend), "per_category_vendored": per, "per_category_external": pere,
+                      "external_sources": collections.Counter(e["source"] for e in ext).most_common(15)}, indent=1))
 
-A curated, categorized collection of **{len(catalog) + len(ext):,} software-development agent skills**: {len(catalog):,} vendored from public GitHub repos (SKILL.md format) and {len(ext):,} link-only entries from marketplaces, social posts, and the web.
 
-- `vendor/<owner>/<repo>/<skill>/`: vendored skill folders, copied verbatim at a pinned commit, with the source repo's LICENSE file beside them
-- `catalog.json`: vendored skills (name, description, category, tags, source URL, commit, license, stars)
-- `external.json`: link-only entries (name, description, url, github_url, source)
-- `categories/*.md`: browsable tables per category
-- `scripts/`: the pipeline that built this (discover, scan, collect, build)
+def write_markdown(catalog, ext):
+    by, exby = collections.defaultdict(list), collections.defaultdict(list)
+    for c in catalog: by[c["category"]].append(c)
+    for e in ext: exby[e["category"]].append(e)
+    cd = os.path.join(ROOT, "categories"); shutil.rmtree(cd, ignore_errors=True); os.makedirs(cd)
+    order = [k for k in NAMES if k not in ("non-dev", "other-dev")]
+    for k in order:
+        if not by[k] and not exby[k]: continue
+        L = [f"# {NAMES[k]}\n", f"{len(by[k])} vendored skills · {len(exby[k])} link-only entries. Vendored skills are ranked by score (see README).\n",
+             "## Vendored (in this repo)\n", "| Skill | Description | Source | ★ | License |", "|---|---|---|---|---|"]
+        for c in by[k]:
+            L.append(f"| [{esc(c['name'])}](../{c['vendored_path']}/SKILL.md) | {esc(c['description'])} | [{c['repo']}]({c['source_url']}) | {c['stars']} | {c['license'] or '—'} |")
+        if exby[k]:
+            L += ["\n## Link-only\n", "| Skill | Description | Found on | GitHub |", "|---|---|---|---|"]
+            for e in exby[k]:
+                gh = f"[repo]({e['github_url']})" if e.get("github_url") else "—"
+                L.append(f"| [{esc(e['name'])}]({e['url']}) | {esc(e.get('description'))} | {e.get('source') or ''} | {gh} |")
+        open(os.path.join(cd, f"{k}.md"), "w").write("\n".join(L) + "\n")
+    rows = "\n".join(f"| [{NAMES[k]}](categories/{k}.md) | {len(by[k])} | {len(exby[k])} |" for k in order if by[k] or exby[k])
+    srcs = collections.Counter(e.get("source") or "?" for e in ext)
+    lic = collections.Counter(c["license"] or "none" for c in catalog)
+    idx_n = len(json.load(open(os.path.join(ROOT, "index-all.json"))))
+    open(os.path.join(ROOT, "README.md"), "w").write(f"""# Dev Skills Collection
+
+**{len(catalog) + len(ext):,} software-development agent skills**, sorted into {len([k for k in order if by[k] or exby[k]])} categories:
+
+- **{len(catalog):,} vendored skills** from {len({c['repo'] for c in catalog}):,} public GitHub repos, in `vendor/`. Each is pinned to a commit, keeps its source repo's LICENSE, and was selected from a ranked pool and reviewed by a model.
+- **{len(ext):,} link-only entries** from skill marketplaces, X, LinkedIn, blogs, and awesome lists. These skills either aren't hosted on GitHub or weren't vendored.
+- **{idx_n:,} unique skills discovered** across every crawled repo, listed in `index-all.json` (links only, unreviewed).
+
+| Path | What it is |
+|---|---|
+| `catalog.json` | Vendored skills: name, description, category, tags, quality, score, source URL, commit, license, stars, signals |
+| `external.json` | Link-only entries: name, description, url, github_url, source, status |
+| `index-all.json` | Every unique SKILL.md found (raw discovery index) |
+| `categories/*.md` | Browsable tables per category |
+| `index.html` | Filterable browser for the catalog (open locally) |
+| `vendor/<owner>/<repo>/<skill>/` | The skill folders themselves |
+| `scripts/` | The pipeline that built all of this |
 
 ## Categories
 
@@ -119,21 +266,33 @@ A curated, categorized collection of **{len(catalog) + len(ext):,} software-deve
 {rows}
 | **Total** | **{len(catalog):,}** | **{len(ext):,}** |
 
-## How this was built
+## How "best" was decided
 
-1. Discovery: GitHub repo search (skill-related topics and keywords), every repo linked from the major awesome lists, and research on skill marketplaces, X, LinkedIn, Reddit, HN, and blogs.
-2. Scan: the git trees API lists every `SKILL.md` in each candidate repo. Forks and archived repos are dropped.
-3. Collect: a shallow sparse clone of only the skill directories. A skill is kept only when its frontmatter has `name` and `description`.
-4. Dedupe: by normalized SKILL.md content hash and by name+description. The copy from the highest-starred repo wins.
-5. Classify: keyword rules on name, path, and description give one primary category plus tags. Non-development skills (marketing, finance, media, etc.) are excluded.
-6. "Best" is approximated by source-repo stars plus presence in curated lists. It is not a hand review.
+1. **Discovery.** GitHub repo search across skill-related topics and keywords, every repo linked from 14 major awesome lists, and crawls of skill marketplaces (skills.sh, claude-plugins.dev, skillsmp.com, claudemarketplaces.com, aitmpl.com), X, LinkedIn, and blogs.
+2. **Scan and collect.** Every `SKILL.md` in each candidate repo. A skill is kept only if its frontmatter has `name` and a real `description`. Forks and archived repos are dropped.
+3. **Dedupe.** By content hash and by name + description. Mega-aggregators lose ties to the original author's repo.
+4. **Gates.** Development-only, open license (OSI or CC; `anthropics/*` source-available skills excepted), English description, no template-generated SaaS wrappers.
+5. **Score.** log₁₀(repo stars) + marketplace/social mentions of that exact skill + awesome-list presence + official-vendor bonus − aggregator penalty.
+6. **Model review.** Each pooled candidate got a dev / not-dev verdict, a category, and a 1–5 quality score. Skills scored under 3 or judged not-dev were dropped.
+7. **Balance.** At most 30 skills per repo and a minimum per category, so code review, architecture, and git aren't crowded out.
 
 ## Caveats
 
-- **Licenses vary per source repo.** See the `license` field and each repo's LICENSE file. Repos with no license (`null`) grant no redistribution rights: keep this collection private, or drop those entries before publishing it.
-- Vendored skills are **untrusted third-party content**. Read a skill, including any scripts it ships, before installing it into an agent.
-- Classification is automatic and keyword-based. Expect some miscategorized entries.
+- **Third-party, untrusted content.** Read a skill, including any scripts it ships, before installing it. Binaries, secrets-like files, and files over 500 KB were not vendored, so a few skills may miss assets.
+- **Licenses**: {", ".join(f"{k} ({v})" for k, v in lic.most_common(8))}. Each repo's LICENSE sits at `vendor/<owner>/<repo>/`. The `anthropics/skills` document skills are source-available, not open source.
+- Categories come from a model plus keyword rules. Expect a few misfiles.
+- Stars and mentions are popularity signals, not proof of quality.
 
-Link-only sources: {", ".join(f"{k} ({v})" for k, v in srcs.most_common(25))}
+Link-only sources: {", ".join(f"{k} ({v})" for k, v in srcs.most_common(20))}
 """)
-print(json.dumps({"vendored": len(catalog), "external": len(ext), "total": len(catalog) + len(ext), "per_category": {k: len(by[k]) for k in order}}, indent=1))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
+    s = sp.add_parser("select"); s.add_argument("--records", required=True); s.add_argument("--meta", required=True)
+    s.add_argument("--external", default=""); s.add_argument("--lists", default=""); s.add_argument("--out-dir", required=True)
+    s.add_argument("--pool", type=int, default=3600); s.add_argument("--pool-repo-cap", type=int, default=40); s.add_argument("--pool-floor", type=int, default=90)
+    f = sp.add_parser("final"); f.add_argument("--dir", required=True); f.add_argument("--clones", required=True); f.add_argument("--external", default="")
+    f.add_argument("--target", type=int, default=2500); f.add_argument("--per-repo-cap", type=int, default=30); f.add_argument("--floor", type=int, default=60)
+    a = ap.parse_args()
+    select(a) if a.cmd == "select" else final(a)
