@@ -318,6 +318,9 @@ def write_markdown(catalog, ext):
     srcs = collections.Counter(e.get("source") or "?" for e in ext)
     lic = collections.Counter(c["license"] or "none" for c in catalog)
     idx_n = len(json.load(open(os.path.join(ROOT, "index-all.json"))))
+    # the MCP section is written by hand: carry it over from the current README
+    mcp = re.search(r"^## MCP Server\n.*?(?=^## Categories\n)", open(os.path.join(ROOT, "README.md")).read(), re.S | re.M)
+    mcp = mcp.group(0) if mcp else ""
     open(os.path.join(ROOT, "README.md"), "w").write(f"""# Dev Skills Collection
 
 **{len(catalog) + len(ext):,} software-development agent skills**, sorted into {len([k for k in order if by[k] or exby[k]])} categories:
@@ -334,9 +337,10 @@ def write_markdown(catalog, ext):
 | `categories/*.md` | Browsable tables per category |
 | `index.html` | Filterable browser for the catalog (open locally) |
 | `vendor/<owner>/<repo>/<skill>/` | The skill folders themselves |
+| `mcp-server/` | MCP server for querying the catalog from AI tools ([setup](#mcp-server)) |
 | `scripts/` | The pipeline that built all of this |
 
-## Categories
+{mcp}## Categories
 
 | Category | Vendored | Link-only |
 |---|---|---|

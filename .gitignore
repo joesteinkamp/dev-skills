@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+mcp-server/node_modules/
+mcp-server/dist/
