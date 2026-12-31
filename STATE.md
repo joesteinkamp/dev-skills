@@ -45,3 +45,7 @@ Goal: 1,000+ of the best software-development agent skills. Vendor those in publ
 - frontmatter.py folds multi-line plain and quoted scalars.
 - gen_html.py: scheme allowlist on hrefs, escaped stars, `<` escaped in the embedded JSON.
 - Result: 1,857 vendored (228 repos) plus 3,822 link-only = 5,679.
+
+## MCP server (2026-12-31)
+- `mcp-server/` (npm name `dev-skills-mcp`) reads `catalog.json`, `external.json`, `index-all.json` and `vendor/` from `main` on GitHub, so moving those files or renaming their fields breaks published clients.
+- New categories in `scripts/classify.py` go in `mcp-server/src/types.ts` too.
