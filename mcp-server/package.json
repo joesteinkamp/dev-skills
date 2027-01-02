@@ -1,6 +1,6 @@
 {
   "name": "dev-skills-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MCP server for searching, reading and analyzing a curated catalog of software-development agent skills",
   "type": "module",
   "main": "dist/index.js",
