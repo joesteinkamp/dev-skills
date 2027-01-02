@@ -1,7 +1,17 @@
-import { readFile, readdir, realpath } from "node:fs/promises";
+import { readFile, readdir, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import { normalizeCatalog, normalizeExternal, normalizeIndex, uniqueIds } from "./normalize.js";
 import type { CatalogRow, ExternalRow, GitHubLocation, IndexRow, Skill } from "./types.js";
+
+export interface SkillFile {
+  path: string;
+  bytes?: number;
+}
+
+export interface ByteBudget {
+  used: number;
+  limit: number;
+}
 
 const REPO = "joesteinkamp/dev-skills";
 const BRANCH = "main";
@@ -16,8 +26,14 @@ const rawUrl = (repo: string, ref: string, file: string) =>
   `https://raw.githubusercontent.com/${repo}/${encodePath(ref)}/${encodePath(file)}`;
 
 async function get(url: string): Promise<Response> {
+  const headers: Record<string, string> = { "User-Agent": "dev-skills-mcp" };
+  if (url.startsWith("https://api.github.com/")) {
+    headers.Accept = "application/vnd.github+json";
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
   const res = await fetch(url, {
-    headers: { "User-Agent": "dev-skills-mcp" },
+    headers,
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} from ${url}`);
@@ -33,13 +49,55 @@ export function safeJoin(base: string, rel: string): string {
   return joined;
 }
 
-/** Read a file of this repository, from the local clone or from GitHub. */
-async function readRepoFile(file: string): Promise<Buffer> {
+/** Read a file of this repository, from the local clone or from GitHub, optionally enforcing a shared byte budget. */
+export async function readRepoFile(file: string, budget?: ByteBudget): Promise<Buffer> {
   const dir = localDir();
-  if (!dir) return Buffer.from(await (await get(rawUrl(REPO, BRANCH, file))).arrayBuffer());
+  if (!dir) {
+    const res = await get(rawUrl(REPO, BRANCH, file));
+    if (!budget) return Buffer.from(await res.arrayBuffer());
+    const clHeader = res.headers.get("content-length");
+    if (clHeader !== null) {
+      const cl = Number(clHeader);
+      if (Number.isFinite(cl) && cl >= 0 && budget.used + cl > budget.limit) {
+        await res.body?.cancel().catch(() => {});
+        throw new Error(`Exceeded byte limit of ${budget.limit} bytes while downloading ${file}`);
+      }
+    }
+    if (!res.body) return Buffer.alloc(0);
+    const reader = res.body.getReader();
+    const chunks: Uint8Array[] = [];
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      budget.used += value.byteLength;
+      if (budget.used > budget.limit) {
+        await reader.cancel().catch(() => {});
+        throw new Error(`Exceeded byte limit of ${budget.limit} bytes while downloading ${file}`);
+      }
+      chunks.push(value);
+    }
+    return Buffer.concat(chunks);
+  }
   const root = await realpath(dir);
   const target = await realpath(path.join(root, file)); // resolves symlinks before the containment check
   if (!target.startsWith(root + path.sep)) throw new Error(`Invalid file path: ${file}`);
+  if (budget) {
+    const size = (await stat(target)).size;
+    if (budget.used + size > budget.limit) {
+      throw new Error(`Exceeded byte limit of ${budget.limit} bytes while reading ${file}`);
+    }
+    budget.used += size;
+    const buf = await readFile(target);
+    if (buf.length > size) {
+      budget.used += buf.length - size;
+      if (budget.used > budget.limit) {
+        throw new Error(`Exceeded byte limit of ${budget.limit} bytes while reading ${file}`);
+      }
+    } else if (buf.length < size) {
+      budget.used -= size - buf.length;
+    }
+    return buf;
+  }
   return readFile(target);
 }
 
@@ -84,20 +142,35 @@ async function githubTree(repo: string, ref: string): Promise<Tree> {
   return ((await res.json()) as { tree: Tree }).tree;
 }
 
-/** List the files in a vendored skill's folder. */
-export async function listFiles(skill: Skill): Promise<{ path: string; bytes?: number }[]> {
-  const folder = skill.vendored_path!;
-  const dir = localDir();
+async function fetchSkillFiles(folder: string, dir: string | null): Promise<SkillFile[]> {
   if (dir) {
-    const root = path.join(dir, folder);
+    const repoRoot = await realpath(dir);
+    const root = await realpath(path.join(repoRoot, folder)); // resolves symlinks before the containment check
+    if (!root.startsWith(repoRoot + path.sep)) throw new Error(`Invalid skill path: ${folder}`);
     const entries = await readdir(root, { recursive: true, withFileTypes: true });
-    return entries
-      .filter((e) => e.isFile())
-      .map((e) => ({ path: path.relative(root, path.join(e.parentPath ?? e.path, e.name)).split(path.sep).join("/") }))
-      .sort((a, b) => a.path.localeCompare(b.path));
+    const files = await Promise.all(
+      entries
+        .filter((e) => e.isFile())
+        .map(async (e) => {
+          const full = path.join(e.parentPath ?? e.path, e.name);
+          const s = await stat(full);
+          return {
+            path: path.relative(root, full).split(path.sep).join("/"),
+            bytes: s.size,
+          };
+        })
+    );
+    return files.sort((a, b) => a.path.localeCompare(b.path));
   }
   const tree = await githubTree(REPO, `${BRANCH}:${folder}`);
   return tree.filter((t) => t.type === "blob").map((t) => ({ path: t.path, bytes: t.size }));
+}
+
+/** List the files in a vendored skill's folder. */
+export function listFiles(skill: Skill): Promise<SkillFile[]> {
+  const folder = skill.vendored_path!;
+  const dir = localDir();
+  return cached(`files:${dir ?? "github"}:${folder}`, () => fetchSkillFiles(folder, dir));
 }
 
 /** Pick a skill's folder out of a repo's file paths: the shallowest one named after it, or the repo's only skill. */

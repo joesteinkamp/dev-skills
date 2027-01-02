@@ -24,6 +24,7 @@ An [MCP](https://modelcontextprotocol.io/) server lets AI tools search, read and
 - "Find the best skills for reviewing pull requests, and compare the top three."
 - "Which repos have the most high-quality testing skills?"
 - "Read the top Postgres migration skill and use its approach for my schema change."
+- "Suggest skills I can use live for reviewing pull requests, and wait for me to confirm before staging one."
 - "Where is the catalog thin? Break it down by category and quality."
 
 ### Setup
@@ -69,8 +70,11 @@ claude mcp add dev-skills --scope user -- node "$PWD/dist/index.js"
 | `get_skill` | One skill's metadata, `SKILL.md` and, if vendored, its file list. |
 | `read_skill_file` | A reference, template or script that a skill ships. |
 | `analyze_skills` | Counts, quality and stars grouped by category, repo, license, quality, tag, tier, listing site or status, for the whole catalog or any filtered slice. |
+| `suggest_skills` | Recommend pinned vendored skills for a live task, with license, quality, and script/binary/reference inventory so the user can confirm before loading or staging. |
+| `stage_skill` | Copy a confirmed vendored skill (including scripts and any bundled assets) into an auto-cleaned temporary directory. Requires `user_confirmed=true`. |
+| `cleanup_staged_skills` | Delete one or all temporarily staged skill directories created during the session. |
 
-Search and analysis cover the vendored and link-only skills by default. Pass `include_long_tail=true` to add everything in `index-all.json`, which is unreviewed and includes non-development skills. The server only reads: it never installs or runs a skill.
+Search and analysis cover the vendored and link-only skills by default. Pass `include_long_tail=true` to add everything in `index-all.json`, which is unreviewed and includes non-development skills. `suggest_skills` recommends pinned vendored skills with their license, quality, and file and script inventory for explicit user confirmation. `stage_skill` requires `user_confirmed=true` and writes only to an auto-cleaned temporary directory. The server never executes scripts or permanently installs skills.
 
 ## Categories
 
